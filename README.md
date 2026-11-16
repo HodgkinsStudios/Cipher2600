@@ -133,7 +133,7 @@ Cipher2600/
 | [Compatibility and limitations](docs/COMPATIBILITY.md) | Scope of emulator support and caveats |
 | [Completeness and accuracy audit](docs/SYSTEM_COMPLETENESS_ACCURACY_AUDIT.md) | Subsystem-by-subsystem evidence and remaining work |
 | [v0.1.0 release notes](docs/RELEASE_NOTES.md) | Release features, verification and known issues |
-| [Publishing checklist](docs/PUBLISHING.md) | Steps before tagging and creating a GitHub pre-release |
+| [Publishing checklist](docs/PUBLISHING.md) | Steps for tagging and publishing the GitHub source release |
 | [Legal information](docs/LEGAL.md) | Copyright, trademarks, game content and dependencies |
 | [Contributing](CONTRIBUTING.md) | Issue and pull-request guidelines |
 
