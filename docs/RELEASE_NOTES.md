@@ -1,6 +1,6 @@
 # Cipher2600 v0.1.0 — Experimental Alpha
 
-**Release type:** source alpha / pre-release candidate  
+**Release type:** source alpha; published as a regular GitHub release (not marked as a prerelease)  
 **Platform target:** Ubuntu Linux (C++17, wxWidgets, SDL2, Code::Blocks)  
 **Source lineage:** CP04 original-frontend restoration → CP05 cleanup/audit → CP06 GitHub preparation  
 **Status:** **not a certified playable-game, accuracy or native binary release**
@@ -45,4 +45,4 @@ The CP05 ROM survey's two exceptions were a tape-content size limit and a nonsta
 
 This package includes no ROMs, cassette firmware or commercial game assets. No open-source licence has been selected; **do not call this an open-source release** until the owner decides on terms. The project is not affiliated with Atari. See [Legal information](LEGAL.md) and the [publishing checklist](PUBLISHING.md).
 
-**Recommended GitHub release classification:** `v0.1.0` — **Pre-release** (source alpha). Do not label as stable until release acceptance checks are completed.
+**GitHub release classification:** `v0.1.0` — normal published release (no prerelease flag), as requested by the project owner. **Software maturity remains experimental alpha**, and this does not certify game compatibility, hardware accuracy, or production readiness.
