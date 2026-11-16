@@ -37,14 +37,14 @@ git push -u origin main
 
 Review `git status --short` **before committing** to ensure `build/`, ROMs and private checkpoint files are absent. If the repository already exists, inspect its history and use a normal branch/PR instead of force-pushing or replacing its contents.
 
-## Publish an alpha release after verification
+## Publish v0.1.0 as a normal GitHub release
 
 ```bash
 git tag -a v0.1.0 -m "Cipher2600 v0.1.0 experimental alpha"
 git push origin v0.1.0
 ```
 
-On GitHub choose **Releases → Draft a new release**, select `v0.1.0`, use **Cipher2600 v0.1.0 — Experimental Alpha** as the title and adapt [RELEASE_NOTES.md](RELEASE_NOTES.md). Mark the release **Pre-release**. Attach **source** archives only unless native packaged binaries have been independently built and tested. GitHub automatically provides source ZIP/TAR downloads from tags.
+On GitHub choose **Releases → Draft a new release**, select `v0.1.0`, use **Cipher2600 v0.1.0 — Experimental Alpha** as the title and adapt [RELEASE_NOTES.md](RELEASE_NOTES.md). Leave **Pre-release** unchecked as requested by the project owner. The software must still be described as an **experimental alpha**, not a fully validated or production-stable emulator. Attach **source** archives only unless native packaged binaries have been independently built and tested. GitHub automatically provides source ZIP/TAR downloads from tags.
 
 ## Handoff / checkpoint provenance
 
