@@ -1,0 +1,45 @@
+name: Bug report
+description: Report a reproducible emulator or build problem
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: 'Cipher2600 v0.1 is experimental. Please do not upload commercial ROMs or firmware.'
+  - type: input
+    id: version
+    attributes:
+      label: Version or checkpoint
+      placeholder: 'v0.1.0 / CP06'
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system and build environment
+      placeholder: 'Ubuntu 24.04, GCC 13, wxWidgets 3.2, SDL2 2.x'
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include commands, controls and available test media identification.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Actual result
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Logs and test evidence (optional)
+      description: Supply logs or legally shareable screenshots only.

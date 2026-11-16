@@ -1,0 +1,49 @@
+# Local builds, IDE state and generated output
+/build/
+/dist/
+/out/
+/cmake-build-*/
+/CMakeFiles/
+/CMakeCache.txt
+*.o
+*.obj
+*.a
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.pdb
+*.user
+*.layout
+*.depend
+*.cbp.user
+.DS_Store
+Thumbs.db
+# User-provided game dumps and tape/firmware images must never be committed
+*.a26
+*.2600
+*.bin
+*.rom
+*.7z
+*.cas
+*.wav
+*.zip
+# private or research-only material
+/reference/
+/tests/
+/tools/
+/roms/
+/ROMs/
+/checkpoints/
+
+# CI output and local validation captures
+/ci-artifacts/
+*.gcda
+*.gcno
+*.profraw
+*.profdata
+
+# Tool/editor scratch
+.vscode/
+.idea/

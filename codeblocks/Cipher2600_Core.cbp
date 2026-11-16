@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<CodeBlocks_project_file>
+ <FileVersion major="1" minor="6" />
+ <Project>
+  <Option title="Cipher2600_Core" />
+  <Option makefile_is_custom="1" />
+  <Option compiler="gcc" />
+  <MakeCommands>
+   <Build command="make -C .. core" />
+   <CompileFile command="make -C .. core" />
+   <Clean command="make -C .. clean" />
+   <DistClean command="make -C .. clean" />
+  </MakeCommands>
+  <Unit filename="../core/include/Cipher2600/Hardware.hpp" />
+  <Unit filename="../core/include/Cipher2600/CAPI.h" />
+  <Unit filename="../core/src/CAPI.cpp" />
+  <Unit filename="../core/src/Hardware.cpp" />
+  <Unit filename="../core/src/Cpu6507.cpp" />
+  <Unit filename="../core/src/Tia.cpp" />
+  <Extensions><code_completion /></Extensions>
+ </Project>
+</CodeBlocks_project_file>

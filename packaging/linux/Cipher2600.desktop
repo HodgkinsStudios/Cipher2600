@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Cipher2600
+GenericName=Atari 2600 Emulator
+Comment=Experimental Atari 2600 emulator
+Exec=Cipher2600
+Icon=Cipher2600
+Terminal=false
+Categories=Game;
+Keywords=Atari;2600;Emulator;Retro;
+StartupNotify=true

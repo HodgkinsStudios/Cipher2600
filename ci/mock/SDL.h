@@ -1,0 +1,34 @@
+#pragma once
+#include <cstdint>
+using SDL_JoystickID=int;
+using Uint8=uint8_t;
+using Sint16=int16_t;
+struct SDL_Joystick { int index; };
+struct SDL_GameController { int index; };
+enum SDL_GameControllerButton {SDL_CONTROLLER_BUTTON_INVALID=-1, SDL_CONTROLLER_BUTTON_A=0, SDL_CONTROLLER_BUTTON_B=1, SDL_CONTROLLER_BUTTON_X=2, SDL_CONTROLLER_BUTTON_Y=3, SDL_CONTROLLER_BUTTON_BACK=4,SDL_CONTROLLER_BUTTON_GUIDE=5,SDL_CONTROLLER_BUTTON_START=6,SDL_CONTROLLER_BUTTON_LEFTSTICK=7,SDL_CONTROLLER_BUTTON_RIGHTSTICK=8,SDL_CONTROLLER_BUTTON_LEFTSHOULDER=9,SDL_CONTROLLER_BUTTON_RIGHTSHOULDER=10,SDL_CONTROLLER_BUTTON_DPAD_UP=11,SDL_CONTROLLER_BUTTON_DPAD_DOWN=12,SDL_CONTROLLER_BUTTON_DPAD_LEFT=13,SDL_CONTROLLER_BUTTON_DPAD_RIGHT=14,SDL_CONTROLLER_BUTTON_MAX=21};
+enum SDL_GameControllerAxis {SDL_CONTROLLER_AXIS_INVALID=-1, SDL_CONTROLLER_AXIS_LEFTX=0, SDL_CONTROLLER_AXIS_LEFTY=1, SDL_CONTROLLER_AXIS_RIGHTX=2, SDL_CONTROLLER_AXIS_RIGHTY=3, SDL_CONTROLLER_AXIS_TRIGGERLEFT=4, SDL_CONTROLLER_AXIS_TRIGGERRIGHT=5, SDL_CONTROLLER_AXIS_MAX=6};
+enum { SDL_INIT_GAMECONTROLLER=0x2000, SDL_INIT_JOYSTICK=0x200,SDL_INIT_EVENTS=0x4000, SDL_ENABLE=1, SDL_CONTROLLERDEVICEADDED=10,SDL_CONTROLLERDEVICEREMOVED,SDL_CONTROLLERDEVICEREMAPPED, SDL_JOYDEVICEADDED,SDL_JOYDEVICEREMOVED};
+enum {SDL_HAT_CENTERED=0,SDL_HAT_UP=1,SDL_HAT_RIGHT=2,SDL_HAT_DOWN=4,SDL_HAT_LEFT=8};
+struct SDL_Event {int type;};
+int SDL_InitSubSystem(unsigned);
+void SDL_QuitSubSystem(unsigned);
+int SDL_GameControllerEventState(int);
+int SDL_JoystickEventState(int);
+int SDL_NumJoysticks();
+int SDL_IsGameController(int);
+SDL_GameController* SDL_GameControllerOpen(int);
+void SDL_GameControllerClose(SDL_GameController*);
+SDL_Joystick* SDL_GameControllerGetJoystick(SDL_GameController*);
+SDL_Joystick* SDL_JoystickOpen(int);
+void SDL_JoystickClose(SDL_Joystick*);
+SDL_JoystickID SDL_JoystickInstanceID(SDL_Joystick*);
+int SDL_JoystickGetAttached(SDL_Joystick*);
+int SDL_GameControllerGetButton(SDL_GameController*,SDL_GameControllerButton);
+Sint16 SDL_GameControllerGetAxis(SDL_GameController*,SDL_GameControllerAxis);
+int SDL_JoystickNumButtons(SDL_Joystick*);
+int SDL_JoystickNumAxes(SDL_Joystick*);
+int SDL_JoystickNumHats(SDL_Joystick*);
+Uint8 SDL_JoystickGetButton(SDL_Joystick*,int);
+Sint16 SDL_JoystickGetAxis(SDL_Joystick*,int);
+Uint8 SDL_JoystickGetHat(SDL_Joystick*,int);
+const char* SDL_JoystickName(SDL_Joystick*);
