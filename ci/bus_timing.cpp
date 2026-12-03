@@ -1,0 +1,6 @@
+#include "Cipher2600/Hardware.hpp"
+#include <iostream>
+#include <vector>
+using namespace cipher2600;
+int main(){Tia t;Riot6532 r;Cartridge c;MemoryBus b(t,r,c);Cpu6507 cpu;unsigned mismatches=0,checked=0,timerFailures=0;for(int op=0;op<256;op++){std::vector<uint8_t> rom(4096,0xea);rom[0]=op;rom[1]=0x80;rom[2]=0x10;rom[4092]=0;rom[4093]=0xf0;c.load(rom,Cartridge::Mapper::M4K);r.reset();t.reset();cpu.reset(b);b.enableTrace(true);b.beginInstruction();auto nominal=cpu.step(b);b.finishInstruction(nominal);auto n=b.trace().size();checked++;if(n!=nominal){mismatches++;std::cout<<std::hex<<op<<std::dec<<" nominal="<<nominal<<" accesses="<<n<<"\n";}}std::cout<<"opcode single-case trace count: "<<checked<<" checked, "<<mismatches<<" count mismatches (not external trace comparison)\n";
+for(unsigned i=0;i<4;i++){unsigned d[]={1,8,64,1024};r.reset();r.writeIo(0x294+i,2);r.tick(1);bool a=r.timerValue()==1;r.tick(d[i]);bool z=r.timerValue()==0;r.tick(d[i]);bool u=r.timerValue()==255 && (r.readIo(0x285)&128);r.tick(1);bool f=r.timerValue()==254;if(!(a&&z&&u&&f))++timerFailures;std::cout<<"RIOT divider "<<d[i]<<" initial/decrement/underflow/fast="<<a<<z<<u<<f<<"\n";}return (mismatches||timerFailures)?1:0;}

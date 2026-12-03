@@ -12,18 +12,23 @@
    <DistClean command="make -C .. clean" />
   </MakeCommands>
   <Unit filename="../frontend/include/Cipher2600/ControllerConfig.hpp" />
-  <Unit filename="../frontend/include/Cipher2600/ControllerDialog.hpp" />
+  <Unit filename="../frontend/include/Cipher2600/FramePacer.hpp" />
   <Unit filename="../frontend/include/Cipher2600/InputManager.hpp" />
   <Unit filename="../frontend/include/Cipher2600/InputRules.hpp" />
-  <Unit filename="../frontend/include/Cipher2600/MainFrame.hpp" />
-  <Unit filename="../frontend/include/Cipher2600/FramePacer.hpp" />
-  <Unit filename="../frontend/include/Cipher2600/RomLoader.hpp" />
+  <Unit filename="../frontend/include/Cipher2600/KidVidDesktop.hpp" />
+  <Unit filename="../frontend/include/Cipher2600/LightGunDesktop.hpp" />
+  <Unit filename="../frontend/include/Cipher2600/VideoLayout.hpp" />
+  <Unit filename="../frontend/include/DesktopUi.hpp" />
+  <Unit filename="../frontend/include/HostFeatures.hpp" />
+  <Unit filename="../frontend/include/LogoData.hpp" />
+  <Unit filename="../frontend/include/NativeChooser.hpp" />
+  <Unit filename="../frontend/include/SDL.h" />
+  <Unit filename="../frontend/include/sdl2_minimal.h" />
   <Unit filename="../frontend/src/ControllerConfig.cpp" />
-  <Unit filename="../frontend/src/ControllerDialog.cpp" />
   <Unit filename="../frontend/src/InputManager.cpp" />
-  <Unit filename="../frontend/src/MainFrame.cpp" />
-  <Unit filename="../frontend/src/RomLoader.cpp" />
   <Unit filename="../frontend/src/Main.cpp" />
+  <Unit filename="../tools/KidVidCaptureFiles.hpp" />
+  <Unit filename="../tools/KidVidCaptureFiles.cpp" />
   <Extensions><code_completion /></Extensions>
  </Project>
 </CodeBlocks_project_file>

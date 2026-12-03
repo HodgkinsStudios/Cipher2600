@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Cipher2600 v0.1.0: desktop emulator + required shared core ONLY.
+# Cipher2600 v0.2.0: desktop emulator + required shared core ONLY.
 # No CI tests, synthetic probes, or optional static-core library are built.
 set -euo pipefail
 root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 build_dir="${CIPHER2600_EMULATOR_BUILD_DIR:-$root/build/emulator}"
 
-for tool in cmake c++ wx-config sdl2-config; do
+for tool in cmake c++; do
   if ! command -v "$tool" >/dev/null 2>&1; then
     printf 'Required build tool not found: %s\n' "$tool" >&2
-    printf 'Ubuntu dependencies: sudo apt install build-essential cmake libwxgtk3.2-dev libsdl2-dev libarchive-dev\n' >&2
+    printf 'Ubuntu dependencies: sudo apt install build-essential cmake libsdl2-2.0-0 libgtk-3-0 libarchive-dev zlib1g-dev\n' >&2
     exit 1
   fi
 done

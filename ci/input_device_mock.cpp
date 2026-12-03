@@ -1,6 +1,9 @@
 // CP02 input-device tests compile the actual InputManager against a simulated
 // SDL2 layer. No USB hardware, wxWidgets or SDL2 development packages needed.
 #include "Cipher2600/InputManager.hpp"
+#ifdef NDEBUG
+#undef NDEBUG // Keep these assertions active in Release as well.
+#endif
 #include <cassert>
 #include <array>
 using namespace cipher2600;
@@ -45,7 +48,7 @@ namespace cipher2600 {
 // Avoid bringing wxConfig (or any GUI code) into these pure input tests.
 ControllerConfig::ControllerConfig(){setDefaults();}
 void ControllerConfig::setDefaults(){
-    keyboard.fill(0);gamepad.fill({});
+    boosterEnabled.fill(false);drivingEnabled.fill(false);paddlesEnabled.fill(false);keypadEnabled.fill(false);keyboard.fill(0);gamepad.fill({});
     keyboard[slotIndex(Slot::P1Up)]='W';
     keyboard[slotIndex(Slot::P1Fire)]=' ';
     for(int p=0;p<2;++p) {
@@ -135,8 +138,116 @@ int main(){
     devices[0].hat=SDL_HAT_UP;
     assert(input.sample(map).ports[0].up);
     devices[0].hat=0;
+    // Booster Grip defaults disconnected, then explicit per-port enable.
+    setup(2);input.refreshControllers();input.clearKeyboard();
+    map.keyboard[slotIndex(Slot::P1Pin5)]='Q';
+    map.keyboard[slotIndex(Slot::P2Pin9)]='P';
+    map.gamepad[slotIndex(Slot::P1Pin9)]={PadBinding::Kind::Button,SDL_CONTROLLER_BUTTON_X,0};
+    map.gamepad[slotIndex(Slot::P2Pin5)]={PadBinding::Kind::Button,SDL_CONTROLLER_BUTTON_B,0};
+    input.onKeyDown('q');input.onKeyDown('p');
+    devices[0].buttons[SDL_CONTROLLER_BUTTON_X]=1;devices[1].buttons[SDL_CONTROLLER_BUTTON_B]=1;
+    auto state=input.sample(map);
+    for(auto b:state.boosters) assert(!b.connected&&!b.trigger&&!b.thumb);
+    map.boosterEnabled[0]=true;
+    state=input.sample(map);assert(state.boosters[0].connected&&state.boosters[0].trigger&&state.boosters[0].thumb);
+    assert(!state.boosters[1].connected&&!state.boosters[1].trigger&&!state.boosters[1].thumb);
+    map.boosterEnabled[1]=true;
+    state=input.sample(map);assert(state.boosters[1].connected&&state.boosters[1].trigger&&state.boosters[1].thumb);
+    input.clearKeyboard();devices[0].buttons[SDL_CONTROLLER_BUTTON_X]=0;
+    state=input.sample(map);assert(!state.boosters[0].trigger&&!state.boosters[0].thumb);
+    assert(state.boosters[1].trigger&&!state.boosters[1].thumb);
+    devices[1].mapped=false;input.refreshControllers();
+    devices[1].buttons[1]=1;assert(input.sample(map).boosters[1].trigger);
+    devices[1].buttons[1]=0;assert(!input.sample(map).boosters[1].trigger);
+    map.gamepad[slotIndex(Slot::P2Pin5)]={PadBinding::Kind::RawButton,8,0};
+    devices[1].buttons[8]=1;assert(input.sample(map).boosters[1].trigger);
     devices[0].present=false;devices[1].present=false;
     assert(input.controllerCount()==0); // Hot-unplug check: never poll dangling pad.
     input.onKeyDown('w');
     assert(input.sample(map).ports[0].up);
+    assert(input.sample(map).boosters[1].connected&&!input.sample(map).boosters[1].trigger);
+    // Desktop driving controls: independent persistent positions, both directions,
+    // wraparound, simultaneous opposite inputs, fire, mode conflicts and unplug.
+    setup(2);input.refreshControllers();input.clearKeyboard();map.setDefaults();
+    map.keyboard[slotIndex(Slot::P1Left)]='A';map.keyboard[slotIndex(Slot::P1Right)]='D';
+    map.keyboard[slotIndex(Slot::P2Left)]='J';map.keyboard[slotIndex(Slot::P2Right)]='L';
+    assert(!input.sample(map).driving[0].connected);
+    map.drivingEnabled[0]=true;map.drivingEnabled[1]=true;
+    map.boosterEnabled[0]=true; // malformed/conflicting config cannot leak signals
+    state=input.sample(map);assert(state.driving[0].position==0&&state.driving[1].position==0);
+    input.onKeyDown('D');input.onKeyDown('J');input.onKeyDown(' ');
+    for(unsigned n=1;n<=32;++n){
+        state=input.sample(map);
+        assert(state.driving[0].connected&&state.driving[1].connected);
+        assert(state.driving[0].position==(n&15)&&state.driving[1].position==((16-(n&15))&15));
+        assert(state.driving[0].fire&&!state.driving[1].fire);
+        assert(!state.ports[0].right&&!state.ports[0].fire&&!state.ports[1].left);
+        assert(!state.boosters[0].connected);
+    }
+    input.onKeyDown('A');state=input.sample(map);assert(state.driving[0].position==0&&state.driving[1].position==15);
+    input.clearKeyboard();devices[0].buttons[SDL_CONTROLLER_BUTTON_DPAD_LEFT]=1;
+    devices[1].buttons[SDL_CONTROLLER_BUTTON_DPAD_RIGHT]=1;
+    state=input.sample(map);assert(state.driving[0].position==15&&state.driving[1].position==0);
+    devices[0].present=false;devices[1].present=false;
+    state=input.sample(map);assert(state.driving[0].position==15&&state.driving[1].position==0&&!state.driving[0].fire);
+    map.drivingEnabled[0]=false;state=input.sample(map);assert(!state.driving[0].connected&&state.boosters[0].connected);
+    map.drivingEnabled[0]=true;state=input.sample(map);assert(state.driving[0].position==0&&!state.boosters[0].connected);
+    setup(2);devices[0].mapped=false;devices[1].mapped=false;input.refreshControllers();
+    devices[0].hat=SDL_HAT_RIGHT;devices[1].axes[0]=-25000;
+    state=input.sample(map);assert(state.driving[0].position==1&&state.driving[1].position==15);
+    // Pairs of paddles: independently move/hold/saturate; no joystick leakage.
+    setup(2);input.refreshControllers();input.clearKeyboard();map.setDefaults();
+    map.keyboard[slotIndex(Slot::P1Left)]='A';map.keyboard[slotIndex(Slot::P1Right)]='D';
+    map.keyboard[slotIndex(Slot::P1Down)]='S';map.keyboard[slotIndex(Slot::P1Pin5)]='Q';
+    assert(!input.sample(map).paddles[0].connected);
+    map.paddlesEnabled[0]=map.paddlesEnabled[1]=true;
+    map.boosterEnabled[0]=true;
+    state=input.sample(map);for(auto p:state.paddles)assert(p.connected&&p.position==128&&!p.fire);
+    input.onKeyDown('A');input.onKeyDown('S');input.onKeyDown('Q');
+    devices[1].buttons[SDL_CONTROLLER_BUTTON_DPAD_RIGHT]=1;
+    devices[1].buttons[SDL_CONTROLLER_BUTTON_DPAD_UP]=1;
+    devices[1].buttons[SDL_CONTROLLER_BUTTON_A]=1;
+    for(int n=1;n<=100;++n){
+        state=input.sample(map);
+        assert(state.paddles[0].position==(n>=43?0:128-3*n));
+        assert(state.paddles[1].position==(n>=43?255:128+3*n));
+        assert(state.paddles[2].position==(n>=43?255:128+3*n));
+        assert(state.paddles[3].position==(n>=43?0:128-3*n));
+        assert(!state.paddles[0].fire&&state.paddles[1].fire&&state.paddles[2].fire&&!state.paddles[3].fire);
+        assert(!state.ports[0].left&&!state.ports[1].up&&!state.ports[1].fire&&!state.boosters[0].connected);
+    }
+    input.onKeyDown('D');state=input.sample(map);assert(state.paddles[0].position==0);
+    input.clearKeyboard();devices[0].present=devices[1].present=false;
+    state=input.sample(map);assert(state.paddles[1].position==255&&!state.paddles[1].fire&&!state.paddles[2].fire);
+    map.paddlesEnabled[0]=false;assert(!input.sample(map).paddles[0].connected);
+    map.paddlesEnabled[0]=true;assert(input.sample(map).paddles[0].position==128);
+    // Keypad masks: all 12 keys on both ports, multiple simultaneous presses,
+    // remapped raw/mapped inputs, conflict priority and disconnect.
+    setup(2);input.refreshControllers();input.clearKeyboard();map.setDefaults();
+    map.keypadEnabled[0]=map.keypadEnabled[1]=true;
+    map.paddlesEnabled[0]=map.drivingEnabled[0]=map.boosterEnabled[0]=true;
+    for(int i=0;i<12;++i){
+        const auto first=slotIndex(Slot::P1Key1)+i,second=slotIndex(Slot::P2Key1)+i;
+        map.keyboard[first]=1000+i;map.keyboard[second]=2000+i;
+        input.onKeyDown(1000+i);input.onKeyDown(2000+i);
+        state=input.sample(map);assert(state.keypads[0].connected&&state.keypads[1].connected);
+        assert(state.keypads[0].keys==(1u<<i)&&state.keypads[1].keys==(1u<<i));
+        assert(!state.driving[0].connected&&!state.paddles[0].connected&&!state.boosters[0].connected);
+        input.clearKeyboard();
+    }
+    input.onKeyDown(1000);input.onKeyDown(1011);
+    map.gamepad[slotIndex(Slot::P2Key5)]={PadBinding::Kind::Button,SDL_CONTROLLER_BUTTON_B,0};
+    devices[1].buttons[SDL_CONTROLLER_BUTTON_B]=1;
+    state=input.sample(map);assert(state.keypads[0].keys==0x801&&state.keypads[1].keys==0x10);
+    devices[1].mapped=false;input.refreshControllers();
+    map.gamepad[slotIndex(Slot::P2Key5)]={PadBinding::Kind::RawButton,8,0};devices[1].buttons[8]=1;
+    assert(input.sample(map).keypads[1].keys==0x10);
+    devices[1].present=false;assert(input.sample(map).keypads[1].keys==0);
+    map.keypadEnabled[0]=false;state=input.sample(map);assert(!state.keypads[0].connected&&state.driving[0].connected);
+
+    setup(3);input.refreshControllers();
+    assert(input.assignInstance(0,102));assert(input.portForInstance(102)==0);
+    assert(input.assignInstance(1,-1));assert(!input.joystickForPort(1));
+    input.refreshControllers();assert(input.portForInstance(102)==0&&!input.joystickForPort(1));
+    input.cycleController(1);assert(input.joystickForPort(1));
 }

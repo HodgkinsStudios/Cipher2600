@@ -1,91 +1,27 @@
 #include "Cipher2600/ControllerConfig.hpp"
-#include <SDL.h>
-#include <wx/accel.h>
-#include <wx/fileconf.h>
-#include <wx/filename.h>
-#include <wx/stdpaths.h>
-#include <wx/defs.h>
-namespace cipher2600 {
-namespace {
-constexpr const char* ids[kSlotCount] = {"P1Up", "P1Down", "P1Left", "P1Right", "P1Fire", "P2Up", "P2Down", "P2Left", "P2Right", "P2Fire", "Select", "Reset", "Pause"};
-constexpr const char* names[kSlotCount] = {"Up", "Down", "Left", "Right", "Fire", "Up", "Down", "Left", "Right", "Fire", "Select", "Reset", "Pause"};
-PadBinding button(int code) { return {PadBinding::Kind::Button, code, 0}; }
+#include "SDL.h"
+#include <filesystem>
+#include <fstream>
+#include <cstdlib>
+#include <sstream>
+namespace cipher2600 { namespace {
+constexpr const char* ids[kSlotCount] = {"P1Up", "P1Down", "P1Left", "P1Right", "P1Fire", "P2Up", "P2Down", "P2Left", "P2Right", "P2Fire", "Select", "Reset", "Pause", "P1Pin5", "P1Pin9", "P2Pin5", "P2Pin9", "P1Key1", "P1Key2", "P1Key3", "P1Key4", "P1Key5", "P1Key6", "P1Key7", "P1Key8", "P1Key9", "P1KeyStar", "P1Key0", "P1KeyHash", "P2Key1", "P2Key2", "P2Key3", "P2Key4", "P2Key5", "P2Key6", "P2Key7", "P2Key8", "P2Key9", "P2KeyStar", "P2Key0", "P2KeyHash", "SaveState", "LoadState", "NextSlot", "Screenshot", "Record", "StopRecord", "Rewind", "FastForward"};
+constexpr const char* names[kSlotCount] = {"Up", "Down", "Left", "Right", "Fire", "Up", "Down", "Left", "Right", "Fire", "Select", "Reset", "Pause", "Port 1 pin 5", "Port 1 pin 9", "Port 2 pin 5", "Port 2 pin 9", "Port 1 keypad 1", "Port 1 keypad 2", "Port 1 keypad 3", "Port 1 keypad 4", "Port 1 keypad 5", "Port 1 keypad 6", "Port 1 keypad 7", "Port 1 keypad 8", "Port 1 keypad 9", "Port 1 keypad *", "Port 1 keypad 0", "Port 1 keypad #", "Port 2 keypad 1", "Port 2 keypad 2", "Port 2 keypad 3", "Port 2 keypad 4", "Port 2 keypad 5", "Port 2 keypad 6", "Port 2 keypad 7", "Port 2 keypad 8", "Port 2 keypad 9", "Port 2 keypad *", "Port 2 keypad 0", "Port 2 keypad #", "Save state", "Load state", "Next slot", "Screenshot", "Record", "Stop record", "Rewind", "Fast forward"};
+
+PadBinding button(int v){return {PadBinding::Kind::Button,v,0};}
+int special(int sc){return 1000+sc;}
 }
-ControllerConfig::ControllerConfig() { setDefaults(); }
-const char* ControllerConfig::keyId(Slot slot) { return ids[slotIndex(slot)]; }
-wxString ControllerConfig::label(Slot slot) { return wxString::FromUTF8(names[slotIndex(slot)]); }
-void ControllerConfig::setDefaults() {
-    keyboard = { 'W','S','A','D',WXK_SPACE, WXK_UP,WXK_DOWN,WXK_LEFT,WXK_RIGHT,WXK_RETURN, WXK_F1,WXK_F2,WXK_F3 };
-    // Second controller defaults apply to P2 if two pads are connected.
-    gamepad = { button(SDL_CONTROLLER_BUTTON_DPAD_UP),button(SDL_CONTROLLER_BUTTON_DPAD_DOWN),
-      button(SDL_CONTROLLER_BUTTON_DPAD_LEFT),button(SDL_CONTROLLER_BUTTON_DPAD_RIGHT),button(SDL_CONTROLLER_BUTTON_A),
-      button(SDL_CONTROLLER_BUTTON_DPAD_UP),button(SDL_CONTROLLER_BUTTON_DPAD_DOWN),
-      button(SDL_CONTROLLER_BUTTON_DPAD_LEFT),button(SDL_CONTROLLER_BUTTON_DPAD_RIGHT),button(SDL_CONTROLLER_BUTTON_A),
-      button(SDL_CONTROLLER_BUTTON_BACK),button(SDL_CONTROLLER_BUTTON_START),button(SDL_CONTROLLER_BUTTON_Y) };
+ControllerConfig::ControllerConfig(){setDefaults();}
+const char* ControllerConfig::keyId(Slot s){return ids[slotIndex(s)];}
+std::string ControllerConfig::label(Slot s){return names[slotIndex(s)];}
+void ControllerConfig::setDefaults(){
+ connected={true,true};boosterEnabled.fill(false);drivingEnabled.fill(false);paddlesEnabled.fill(false);keypadEnabled.fill(false);exclusive=true;
+ keyboard={special(82),special(81),special(80),special(79),'Z','W','S','A','D','G',special(58),special(59),special(60),'X','C','H','J','1','2','3','4','5','6','7','8','9','V','0','B',special(89),special(90),special(91),special(92),special(93),special(94),special(95),special(96),special(97),special(85),special(98),special(99),special(62),special(65),special(63),special(66),special(67),special(69),'R','T'};
+ gamepad={button(11),button(12),button(13),button(14),button(0),button(11),button(12),button(13),button(14),button(0),button(4),button(6),button(3),button(1),button(2),button(1),button(2)};
 }
-wxString ControllerConfig::savePath() {
-    wxFileName directory(wxStandardPaths::Get().GetUserConfigDir(), wxEmptyString);
-    directory.AppendDir("HodgkinsStudios"); directory.AppendDir("Cipher2600");
-    return directory.GetFullPath() + wxFILE_SEP_PATH + "controller.ini";
+std::string ControllerConfig::savePath(){const char* d=getenv("XDG_DATA_HOME"),*h=getenv("HOME");return ((d&&*d?std::filesystem::path(d):h?std::filesystem::path(h)/".local/share":std::filesystem::path("."))/"HodgkinsStudios/Cipher2600/config/controller-v2.ini").string();}
+bool ControllerConfig::load(){setDefaults();std::ifstream f(savePath());std::string tag;while(f>>tag){int i,k,a,b,c;if(tag=="bind"&&f>>i>>k>>a>>b>>c){if(i>=0&&i<kSlotCount&&k>=0&&k<1512&&a>=0&&a<=5&&b>=0&&b<256&&c>=-1&&c<=15){keyboard[i]=k;gamepad[i]={static_cast<PadBinding::Kind>(a),b,c};}}else if(tag=="port"&&f>>i>>k>>a){if(i>=0&&i<2){connected[i]=k!=0;boosterEnabled[i]=a==1;drivingEnabled[i]=a==2;paddlesEnabled[i]=a==3;keypadEnabled[i]=a==4;}}else{std::string line;std::getline(f,line);}}return !f.bad();}
+bool ControllerConfig::save()const{std::filesystem::path p(savePath());std::error_code e;std::filesystem::create_directories(p.parent_path(),e);if(e)return false;auto tmp=p;tmp+=".tmp";std::ofstream f(tmp);for(int i=0;i<kSlotCount;++i)f<<"bind "<<i<<' '<<keyboard[i]<<' '<<int(gamepad[i].kind)<<' '<<gamepad[i].code<<' '<<gamepad[i].sign<<'\n';for(int p=0;p<2;++p)f<<"port "<<p<<' '<<connected[p]<<' '<<(keypadEnabled[p]?4:drivingEnabled[p]?2:paddlesEnabled[p]?3:boosterEnabled[p]?1:0)<<'\n';f.close();if(!f)return false;std::filesystem::rename(tmp,p,e);return !e;}
+std::string ControllerConfig::keyName(int k){if(!k)return "UNASSIGNED";if(k<128)return std::string(1,char(k));if(k>=1058&&k<=1069)return "F"+std::to_string(k-1057);switch(k){case 1082:return "UP";case 1081:return "DOWN";case 1080:return "LEFT";case 1079:return "RIGHT";case 1040:return "ENTER";case 1044:return "SPACE";default:return "KEY "+std::to_string(k-1000);}}
+std::string ControllerConfig::padName(PadBinding b){if(b.kind==PadBinding::Kind::None)return "UNASSIGNED";const char* kinds[]={"","PAD","AXIS","JOY BTN","JOY AXIS","HAT"};return std::string(kinds[int(b.kind)])+" "+std::to_string(b.code)+(b.sign?" / "+std::to_string(b.sign):"");}
 }
-bool ControllerConfig::load() {
-    setDefaults();
-    if (!wxFileExists(savePath())) return false;
-    wxFileConfig config("Cipher2600", "HodgkinsStudios", savePath(), wxEmptyString, wxCONFIG_USE_LOCAL_FILE);
-    for (int i=0; i<kSlotCount; ++i) {
-        const wxString key = wxString::FromUTF8(ids[i]);
-        long n;
-        if (config.Read("/Keyboard/" + key, &n) && n >= 0 && n <= 65535) keyboard[i] = static_cast<int>(n);
-        int kind = static_cast<int>(gamepad[i].kind), code = gamepad[i].code, sign = gamepad[i].sign;
-        if (config.Read("/Gamepad/"+key+"Kind", &n) && n >= 0 && n <= 5) kind = static_cast<int>(n);
-        if (config.Read("/Gamepad/"+key+"Code", &n) && n >= 0 && n < 256) code = static_cast<int>(n);
-        if (config.Read("/Gamepad/"+key+"Sign", &n) && n >= -1 && n <= 15) sign = static_cast<int>(n);
-        gamepad[i] = {static_cast<PadBinding::Kind>(kind),code,sign};
-    }
-    return true;
-}
-bool ControllerConfig::save() const {
-    wxFileName path(savePath());
-    if (!path.Mkdir(wxS_DIR_DEFAULT, wxPATH_MKDIR_FULL)) return false;
-    wxFileConfig config("Cipher2600", "HodgkinsStudios", path.GetFullPath(), wxEmptyString, wxCONFIG_USE_LOCAL_FILE);
-    for (int i=0;i<kSlotCount;++i) {
-        wxString key=wxString::FromUTF8(ids[i]);
-        config.Write("/Keyboard/"+key,static_cast<long>(keyboard[i]));
-        config.Write("/Gamepad/"+key+"Kind",static_cast<long>(gamepad[i].kind));
-        config.Write("/Gamepad/"+key+"Code",static_cast<long>(gamepad[i].code));
-        config.Write("/Gamepad/"+key+"Sign",static_cast<long>(gamepad[i].sign));
-    }
-    return config.Flush();
-}
-wxString ControllerConfig::keyName(int key) {
-    if (key == 0) return "Unassigned";
-    if (key >= 'A' && key <= 'Z') return wxString::Format("%c", key);
-    if (key >= '0' && key <= '9') return wxString::Format("%c", key);
-    switch(key) {
-    case WXK_SPACE: return "Space";
-    case WXK_RETURN: return "Enter";
-    case WXK_UP: return "Up";
-    case WXK_DOWN: return "Down";
-    case WXK_LEFT: return "Left";
-    case WXK_RIGHT: return "Right";
-    case WXK_ESCAPE: return "Escape";
-    case WXK_TAB: return "Tab";
-    case WXK_BACK: return "Backspace";
-    default: break;
-    }
-    if (key >= WXK_F1 && key <= WXK_F12) return wxString::Format("F%d", key-WXK_F1+1);
-    return wxString::Format("Key %d",key);
-}
-wxString ControllerConfig::padName(PadBinding value) {
-    if(value.kind == PadBinding::Kind::None) return "Unassigned";
-    if(value.kind == PadBinding::Kind::Button) {
-        auto name=SDL_GameControllerGetStringForButton(static_cast<SDL_GameControllerButton>(value.code));
-        return name ? wxString::FromUTF8(name) : wxString::Format("Button %d",value.code);
-    }
-    if(value.kind == PadBinding::Kind::RawButton) return wxString::Format("Joystick button %d",value.code);
-    if(value.kind == PadBinding::Kind::RawAxis) return wxString::Format("Joystick axis %d %s",value.code,value.sign>0?"+":"-");
-    if(value.kind == PadBinding::Kind::Hat) return wxString::Format("Joystick hat %d / mask %d",value.code,value.sign);
-    auto name=SDL_GameControllerGetStringForAxis(static_cast<SDL_GameControllerAxis>(value.code));
-    return wxString::Format("%s %s",name ? wxString::FromUTF8(name) : "Axis",value.sign>=0 ? "+" : "-");
-}
-} // namespace cipher2600

@@ -5,12 +5,12 @@ namespace cipher2600 {
 namespace {
 enum class Mode:uint8_t {Imp,Acc,Imm,Zp,Zpx,Zpy,Abs,Abx,Aby,Ind,Izx,Izy,Rel};
 enum class Op:uint8_t {ILL,BRK,ORA,ASL,PHP,BPL,CLC,JSR,AND,BIT,ROL,PLP,BMI,SEC,RTI,EOR,LSR,PHA,JMP,BVC,CLI,RTS,ADC,ROR,PLA,BVS,SEI,STA,STY,STX,DEY,TXA,BCC,TYA,TXS,LDY,LDA,LDX,TAY,TAX,BCS,CLV,TSX,CPY,CMP,DEC,INY,DEX,BNE,CLD,CPX,SBC,INC,INX,NOP,BEQ,SED,
-    LAX,SAX,DCP,ISC,SLO,RLA,SRE,RRA,ANC,ALR,ARR,AXS,STP};
+    LAX,SAX,DCP,ISC,SLO,RLA,SRE,RRA,ANC,ALR,ARR,AXS,STP,ANE,LXA,LAS,AHX,TAS,SHY,SHX};
 struct Info {Op op;Mode mode;uint8_t cycles;bool page=false;};
 using O=Op;using M=Mode;
 constexpr Info I(O o,M m,unsigned c,bool p=false){return {o,m,static_cast<uint8_t>(c),p};}
 // Opcode matrix: official MOS 6502 instructions and stable unofficial opcodes.
-// Unstable opcodes are invalid rather than executing guessed semantics.
+// Unstable opcodes use a documented deterministic NMOS approximation.
 constexpr std::array<Info,256> kOps = {{
 // 0x00
  I(O::BRK,M::Imp,7), I(O::ORA,M::Izx,6), I(O::STP,M::Imp,1), I(O::SLO,M::Izx,8),I(O::NOP,M::Zp,3),I(O::ORA,M::Zp,3),I(O::ASL,M::Zp,5),I(O::SLO,M::Zp,5),I(O::PHP,M::Imp,3),I(O::ORA,M::Imm,2),I(O::ASL,M::Acc,2),I(O::ANC,M::Imm,2),I(O::NOP,M::Abs,4),I(O::ORA,M::Abs,4),I(O::ASL,M::Abs,6),I(O::SLO,M::Abs,6),
@@ -29,13 +29,13 @@ constexpr std::array<Info,256> kOps = {{
 // 0x70
  I(O::BVS,M::Rel,2),I(O::ADC,M::Izy,5,true),I(O::STP,M::Imp,1),I(O::RRA,M::Izy,8),I(O::NOP,M::Zpx,4),I(O::ADC,M::Zpx,4),I(O::ROR,M::Zpx,6),I(O::RRA,M::Zpx,6),I(O::SEI,M::Imp,2),I(O::ADC,M::Aby,4,true),I(O::NOP,M::Imp,2),I(O::RRA,M::Aby,7),I(O::NOP,M::Abx,4,true),I(O::ADC,M::Abx,4,true),I(O::ROR,M::Abx,7),I(O::RRA,M::Abx,7),
 // 0x80
- I(O::NOP,M::Imm,2),I(O::STA,M::Izx,6),I(O::NOP,M::Imm,2),I(O::SAX,M::Izx,6),I(O::STY,M::Zp,3),I(O::STA,M::Zp,3),I(O::STX,M::Zp,3),I(O::SAX,M::Zp,3),I(O::DEY,M::Imp,2),I(O::NOP,M::Imm,2),I(O::TXA,M::Imp,2),I(O::ILL,M::Imm,2),I(O::STY,M::Abs,4),I(O::STA,M::Abs,4),I(O::STX,M::Abs,4),I(O::SAX,M::Abs,4),
+ I(O::NOP,M::Imm,2),I(O::STA,M::Izx,6),I(O::NOP,M::Imm,2),I(O::SAX,M::Izx,6),I(O::STY,M::Zp,3),I(O::STA,M::Zp,3),I(O::STX,M::Zp,3),I(O::SAX,M::Zp,3),I(O::DEY,M::Imp,2),I(O::NOP,M::Imm,2),I(O::TXA,M::Imp,2),I(O::ANE,M::Imm,2),I(O::STY,M::Abs,4),I(O::STA,M::Abs,4),I(O::STX,M::Abs,4),I(O::SAX,M::Abs,4),
 // 0x90
- I(O::BCC,M::Rel,2),I(O::STA,M::Izy,6),I(O::STP,M::Imp,1),I(O::ILL,M::Izy,6),I(O::STY,M::Zpx,4),I(O::STA,M::Zpx,4),I(O::STX,M::Zpy,4),I(O::SAX,M::Zpy,4),I(O::TYA,M::Imp,2),I(O::STA,M::Aby,5),I(O::TXS,M::Imp,2),I(O::ILL,M::Aby,5),I(O::ILL,M::Abx,5),I(O::STA,M::Abx,5),I(O::ILL,M::Aby,5),I(O::ILL,M::Aby,5),
+ I(O::BCC,M::Rel,2),I(O::STA,M::Izy,6),I(O::STP,M::Imp,1),I(O::AHX,M::Izy,6),I(O::STY,M::Zpx,4),I(O::STA,M::Zpx,4),I(O::STX,M::Zpy,4),I(O::SAX,M::Zpy,4),I(O::TYA,M::Imp,2),I(O::STA,M::Aby,5),I(O::TXS,M::Imp,2),I(O::TAS,M::Aby,5),I(O::SHY,M::Abx,5),I(O::STA,M::Abx,5),I(O::SHX,M::Aby,5),I(O::AHX,M::Aby,5),
 // 0xA0
- I(O::LDY,M::Imm,2),I(O::LDA,M::Izx,6),I(O::LDX,M::Imm,2),I(O::LAX,M::Izx,6),I(O::LDY,M::Zp,3),I(O::LDA,M::Zp,3),I(O::LDX,M::Zp,3),I(O::LAX,M::Zp,3),I(O::TAY,M::Imp,2),I(O::LDA,M::Imm,2),I(O::TAX,M::Imp,2),I(O::LAX,M::Imm,2),I(O::LDY,M::Abs,4),I(O::LDA,M::Abs,4),I(O::LDX,M::Abs,4),I(O::LAX,M::Abs,4),
+ I(O::LDY,M::Imm,2),I(O::LDA,M::Izx,6),I(O::LDX,M::Imm,2),I(O::LAX,M::Izx,6),I(O::LDY,M::Zp,3),I(O::LDA,M::Zp,3),I(O::LDX,M::Zp,3),I(O::LAX,M::Zp,3),I(O::TAY,M::Imp,2),I(O::LDA,M::Imm,2),I(O::TAX,M::Imp,2),I(O::LXA,M::Imm,2),I(O::LDY,M::Abs,4),I(O::LDA,M::Abs,4),I(O::LDX,M::Abs,4),I(O::LAX,M::Abs,4),
 // 0xB0
- I(O::BCS,M::Rel,2),I(O::LDA,M::Izy,5,true),I(O::STP,M::Imp,1),I(O::LAX,M::Izy,5,true),I(O::LDY,M::Zpx,4),I(O::LDA,M::Zpx,4),I(O::LDX,M::Zpy,4),I(O::LAX,M::Zpy,4),I(O::CLV,M::Imp,2),I(O::LDA,M::Aby,4,true),I(O::TSX,M::Imp,2),I(O::ILL,M::Aby,4,true),I(O::LDY,M::Abx,4,true),I(O::LDA,M::Abx,4,true),I(O::LDX,M::Aby,4,true),I(O::LAX,M::Aby,4,true),
+ I(O::BCS,M::Rel,2),I(O::LDA,M::Izy,5,true),I(O::STP,M::Imp,1),I(O::LAX,M::Izy,5,true),I(O::LDY,M::Zpx,4),I(O::LDA,M::Zpx,4),I(O::LDX,M::Zpy,4),I(O::LAX,M::Zpy,4),I(O::CLV,M::Imp,2),I(O::LDA,M::Aby,4,true),I(O::TSX,M::Imp,2),I(O::LAS,M::Aby,4,true),I(O::LDY,M::Abx,4,true),I(O::LDA,M::Abx,4,true),I(O::LDX,M::Aby,4,true),I(O::LAX,M::Aby,4,true),
 // 0xC0
  I(O::CPY,M::Imm,2),I(O::CMP,M::Izx,6),I(O::NOP,M::Imm,2),I(O::DCP,M::Izx,8),I(O::CPY,M::Zp,3),I(O::CMP,M::Zp,3),I(O::DEC,M::Zp,5),I(O::DCP,M::Zp,5),I(O::INY,M::Imp,2),I(O::CMP,M::Imm,2),I(O::DEX,M::Imp,2),I(O::AXS,M::Imm,2),I(O::CPY,M::Abs,4),I(O::CMP,M::Abs,4),I(O::DEC,M::Abs,6),I(O::DCP,M::Abs,6),
 // 0xD0
@@ -60,10 +60,13 @@ void Cpu6507::adc(uint8_t v) noexcept {
  const unsigned carry=p_&C;const unsigned sum=a_+v+carry;
  const uint8_t bin=static_cast<uint8_t>(sum);
  p_=static_cast<uint8_t>((p_&~(V|C))|((~(a_^v)&(a_^bin)&0x80)?V:0));
- if(p_&D) { // NMOS: N/Z from unadjusted result; decimal C from adjusted result.
-   nz(bin);unsigned lo=(a_&15)+(v&15)+carry;
+ if(p_&D) { // NMOS: Z from binary sum; N/V after low digit correction.
+   unsigned lo=(a_&15)+(v&15)+carry;
    unsigned hi=(a_>>4)+(v>>4);
    if(lo>9){lo+=6;++hi;}
+   const unsigned intermediate=hi<<4;
+   p_=static_cast<uint8_t>((p_&~(N|V|Z))|(intermediate&N)|(bin==0?Z:0)|
+      ((~(a_^v)&(a_^intermediate)&0x80)?V:0));
    if(hi>9)hi+=6;
    if(hi>15)p_|=C;
    a_=static_cast<uint8_t>((hi<<4)|(lo&15));
@@ -92,6 +95,7 @@ unsigned Cpu6507::step(MemoryBus& bus) noexcept {
  bool indexedMode=false;
  bool needsIndexedDummy=false;
  const bool isWriteOrRmw = op==O::STA||op==O::STX||op==O::STY||op==O::SAX||
+     op==O::AHX||op==O::TAS||op==O::SHX||op==O::SHY||
      op==O::ASL||op==O::LSR||op==O::ROL||op==O::ROR||op==O::INC||op==O::DEC||
      op==O::DCP||op==O::ISC||op==O::SLO||op==O::RLA||op==O::SRE||op==O::RRA;
 
@@ -219,10 +223,39 @@ unsigned Cpu6507::step(MemoryBus& bus) noexcept {
  case O::SED:p_|=D;break;
  case O::CLV:p_&=~V;break;
  case O::LAX:a_=x_=read();nz(a_);break;
+ case O::LAS:a_=x_=sp_=static_cast<uint8_t>(read()&sp_);nz(a_);break;
+ // The magic constant is chip-dependent. $EE is a deterministic model,
+ // not a claim that every physical 6507 exhibits this exact value.
+ case O::ANE:a_=static_cast<uint8_t>((a_|0xee)&x_&immediate);nz(a_);break;
+ case O::LXA:a_=x_=static_cast<uint8_t>((a_|0xee)&immediate);nz(a_);break;
+ case O::AHX:case O::TAS:case O::SHY:case O::SHX:{
+    if(op==O::TAS)sp_=static_cast<uint8_t>(a_&x_);
+    uint8_t source=op==O::SHY?y_:op==O::SHX?x_:op==O::TAS?sp_:static_cast<uint8_t>(a_&x_);
+    // The intermediate indexed dummy address retains the base high byte.
+    uint8_t value=static_cast<uint8_t>(source&((indexedDummyAddress>>8)+1));
+    if(crossed)addr=static_cast<uint16_t>((value<<8)|(addr&0xff));
+    wr(value);break;
+ }
  case O::SAX:wr(static_cast<uint8_t>(a_&x_));break;
  case O::ANC:a_&=read();nz(a_);p_=static_cast<uint8_t>((p_&~C)|(a_&0x80?C:0));break;
  case O::ALR:a_&=read();p_=static_cast<uint8_t>((p_&~C)|(a_&1));a_>>=1;nz(a_);break;
- case O::ARR:{a_&=read();a_=static_cast<uint8_t>((a_>>1)|((p_&C)?0x80:0));nz(a_);p_=static_cast<uint8_t>((p_&~(C|V))|((a_&0x40)?C:0)|(((a_^(a_<<1))&0x40)?V:0));break;}
+ case O::ARR:{
+     const uint8_t masked=static_cast<uint8_t>(a_&read());
+     a_=static_cast<uint8_t>((masked>>1)|((p_&C)?0x80:0));
+     // NMOS decimal ARR sets N/Z/V from the rotated value, BEFORE the
+     // decimal corrections; carry follows the high-digit correction.
+     nz(a_);
+     const bool overflow=((masked^a_)&0x40)!=0;
+     bool carry=(a_&0x40)!=0;
+     if(p_&D){
+         if((masked&15)+(masked&1)>5)
+             a_=static_cast<uint8_t>((a_&0xf0)|((a_+6)&15));
+         carry=(masked&0xf0)+(masked&0x10)>0x50;
+         if(carry)a_=static_cast<uint8_t>(a_+0x60);
+     }
+     p_=static_cast<uint8_t>((p_&~(C|V))|(carry?C:0)|(overflow?V:0));
+     break;
+ }
  case O::AXS:{uint8_t v=static_cast<uint8_t>(a_&x_);uint8_t rhs=read();x_=static_cast<uint8_t>(v-rhs);p_=static_cast<uint8_t>((p_&~C)|(v>=rhs?C:0));nz(x_);break;}
  case O::STP:jammed_=true;break;
  case O::NOP:

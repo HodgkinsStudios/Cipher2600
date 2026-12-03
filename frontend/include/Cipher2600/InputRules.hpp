@@ -17,7 +17,12 @@ constexpr bool validHatMask(int mask) noexcept {
 constexpr bool hatPressed(int state,int mask) noexcept {
     return validHatMask(mask) && (state & mask) == mask;
 }
-constexpr bool isPlayerTwoSlot(int slot) noexcept { return slot >= 5 && slot < 10; }
+// Host accessibility mapping, not a measured physical paddle speed.
+constexpr int paddlePosition(int position,bool decrease,bool increase) noexcept {
+    const int next=position+((increase?1:0)-(decrease?1:0))*3;
+    return next<0?0:next>255?255:next;
+}
+constexpr bool isPlayerTwoSlot(int slot) noexcept { return (slot >= 5 && slot < 10) || slot == 15 || slot == 16 || (slot >= 29 && slot < 41); }
 constexpr int portForSlot(int slot) noexcept { return isPlayerTwoSlot(slot) ? 1 : 0; }
 }
 }
