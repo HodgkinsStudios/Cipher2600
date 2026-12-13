@@ -86,7 +86,9 @@ jobs:
           test -x "$exe"
           ldd "$exe" | tee linked-libraries.txt
           ! grep -q 'not found' linked-libraries.txt
-          grep -F "$RUNNER_TEMP/relocated/$PACKAGE/lib/" linked-libraries.txt
+          core_path=$(awk '$1 == "libCipher2600_Core.so.3" && $2 == "=>" {print $3}' linked-libraries.txt)
+          test -n "$core_path"
+          test "$(realpath "$core_path")" = "$(realpath "$RUNNER_TEMP/relocated/$PACKAGE/lib/libCipher2600_Core.so.3")"
           python3 ci/desktop_smoke.py "$exe"
           python3 ci/desktop_v030.py "$exe"
           (cd dist && sha256sum "$PACKAGE.tar.gz" > "$PACKAGE.sha256" && sha256sum -c "$PACKAGE.sha256")
