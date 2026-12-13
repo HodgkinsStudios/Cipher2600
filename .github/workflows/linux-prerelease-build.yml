@@ -1,0 +1,154 @@
+name: Build Cipher2600 v0.3.0 Linux prerelease
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/linux-prerelease-build.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cipher2600-v0.3.0-linux-prerelease
+  cancel-in-progress: false
+
+env:
+  RELEASE_TAG: v0.3.0
+  RELEASE_COMMIT: 2bbcf51975e781a81821efd5aadad46c50af3744
+  PACKAGE: Cipher2600-0.3.0-linux-x86_64
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v0.3.0
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify tagged source
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$RELEASE_COMMIT"
+          test "$(tr -d '\r\n' < VERSION)" = "${RELEASE_TAG#v}"
+          test "$(uname -m)" = x86_64
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake ninja-build libsdl2-2.0-0 libgtk-3-0t64 libcairo2 libarchive-dev zlib1g-dev python3
+      - name: Build and test Release desktop
+        run: |
+          cmake -G Ninja -S . -B build/desktop -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_LIBDIR=lib -DCIPHER2600_BUILD_FRONTEND=ON -DCIPHER2600_BUILD_STATIC_CORE=OFF -DBUILD_TESTING=ON
+          cmake --build build/desktop --parallel 2
+          ctest --test-dir build/desktop --show-only=json-v1 > desktop-tests.json
+          python3 -c 'import json; assert len(json.load(open("desktop-tests.json"))["tests"]) == 38'
+          ctest --test-dir build/desktop --output-on-failure --no-tests=error
+      - name: Build and test Debug core
+        run: |
+          cmake -G Ninja -S . -B build/core -DCMAKE_BUILD_TYPE=Debug -DCIPHER2600_BUILD_FRONTEND=OFF -DCIPHER2600_BUILD_STATIC_CORE=ON -DBUILD_TESTING=ON
+          cmake --build build/core --parallel 2
+          ctest --test-dir build/core --show-only=json-v1 > core-tests.json
+          python3 -c 'import json; assert len(json.load(open("core-tests.json"))["tests"]) == 35'
+          ctest --test-dir build/core --output-on-failure --no-tests=error
+      - name: Stage relocatable Linux binary package
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/package/$PACKAGE"
+          cmake --install build/desktop --prefix "$stage"
+          mkdir -p "$stage/docs" dist
+          cp COPYRIGHT.md README.md RELEASE_NOTES.md "$stage/"
+          cp docs/LEGAL.md docs/FRONTEND_MIT_LICENSE.txt docs/MANUAL.md "$stage/docs/"
+          cat > "$stage/START_HERE.txt" <<'EOF'
+          Cipher2600 v0.3.0 — Experimental Linux x86-64 build
+          Built on Ubuntu 24.04. Other Linux distributions are not verified.
+
+          Install system runtime dependencies on Ubuntu 24.04:
+            sudo apt install libsdl2-2.0-0 libgtk-3-0t64 libcairo2 libarchive13t64 zlib1g
+
+          Extract the complete archive, open its directory, then run:
+            ./bin/Cipher2600
+
+          Keep bin/ and lib/ together. No root privileges are needed to run.
+          No ROMs, firmware, or third-party runtime libraries are bundled.
+          System libraries remain supplied by your Linux distribution.
+          See COPYRIGHT.md and docs/LEGAL.md for notices.
+          Physical peripherals and audio hardware are not certified.
+          EOF
+          printf 'Tag: %s\nCommit: %s\nPlatform: Ubuntu 24.04 x86-64\n' "$RELEASE_TAG" "$RELEASE_COMMIT" > "$stage/BUILD_INFO.txt"
+          tar -C "$RUNNER_TEMP/package" -czf "dist/$PACKAGE.tar.gz" "$PACKAGE"
+          mkdir "$RUNNER_TEMP/relocated"
+          tar -C "$RUNNER_TEMP/relocated" -xzf "dist/$PACKAGE.tar.gz"
+          exe="$RUNNER_TEMP/relocated/$PACKAGE/bin/Cipher2600"
+          test -x "$exe"
+          ldd "$exe" | tee linked-libraries.txt
+          ! grep -q 'not found' linked-libraries.txt
+          grep -F "$RUNNER_TEMP/relocated/$PACKAGE/lib/" linked-libraries.txt
+          python3 ci/desktop_smoke.py "$exe"
+          python3 ci/desktop_v030.py "$exe"
+          (cd dist && sha256sum "$PACKAGE.tar.gz" > "$PACKAGE.sha256" && sha256sum -c "$PACKAGE.sha256")
+      - name: Upload verification logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Cipher2600-v0.3.0-linux-verification
+          path: |
+            build/desktop/Testing/Temporary/LastTest.log
+            build/core/Testing/Temporary/LastTest.log
+            desktop-tests.json
+            core-tests.json
+            linked-libraries.txt
+          if-no-files-found: warn
+      - name: Upload binary release candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: Cipher2600-v0.3.0-linux-binary
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Cipher2600-v0.3.0-linux-binary
+          path: dist
+      - name: Attach build to existing experimental prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          (cd dist && sha256sum -c "$PACKAGE.sha256")
+          actual=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$RELEASE_TAG" --jq '.object.sha')
+          test "$actual" = "$RELEASE_COMMIT"
+          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json isPrerelease,isDraft,assets,body > release.json
+          jq -e '.isPrerelease and (.isDraft | not)' release.json >/dev/null
+          for asset in "$PACKAGE.tar.gz" "$PACKAGE.sha256"; do
+            if jq -e --arg name "$asset" '.assets | any(.name == $name)' release.json >/dev/null; then
+              mkdir -p existing
+              gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern "$asset" --dir existing
+              cmp "dist/$asset" "existing/$asset"
+            else
+              gh release upload "$RELEASE_TAG" "dist/$asset" --repo "$GITHUB_REPOSITORY"
+            fi
+          done
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          body = json.loads(Path("release.json").read_text())["body"]
+          body = body.replace("Experimental Linux source-only release.", "Experimental Linux source and compiled x86-64 release.")
+          marker = "## Compiled Linux build"
+          if marker not in body:
+              body += "\n\n" + marker + "\n\n"
+              body += "Download the Linux x86-64 tar.gz and its separate SHA-256 checksum. Built on Ubuntu 24.04 from the unchanged v0.3.0 tag; 38 desktop and 35 core tests plus relocated-package smoke checks are required. Extract and run `./bin/Cipher2600` after installing the runtime dependencies listed in START_HERE.txt. No ROMs, firmware or third-party runtime libraries are bundled.\n"
+          Path("release-notes.md").write_text(body)
+          PY
+          gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --notes-file release-notes.md --prerelease
+          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json url,isPrerelease,assets
