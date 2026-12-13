@@ -1,0 +1,39 @@
+# Local build, test and IDE artifacts
+/build/
+/build-*/
+/cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+CTestTestfile.cmake
+cmake_install.cmake
+Testing/
+*.o
+*.a
+*.so
+*.so.*
+*.depend
+*.layout
+__pycache__/
+*.pyc
+# Generated emulator data and private release inputs
+/ROMs/
+/roms/
+/BIOS/
+/firmware/
+/Saves/
+/SaveState/
+/Screenshots/
+/Videos/
+/TAS/
+/Cheats/
+/config/
+*.a26
+*.2600
+*.rom
+*.7z
+*.zip
+*.avi
+*.tas
+# Private handoff files are kept in Drive checkpoints only.
+/docs/GOOGLE_DRIVE_RULE.md
+/docs/CONTINUATION_PROMPT.txt

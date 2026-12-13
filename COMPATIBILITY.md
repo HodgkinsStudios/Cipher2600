@@ -7,6 +7,14 @@
 
 CP021 rebuilt the SDL2 desktop and added minimal C++ host bridges. A new 120-step default-mode regression comparison of all 841 images against the CP020 core was identical (load result, mapper, cycles, VSYNC, raster height, framebuffer hash, jam flag, PC, PCM count/hash). The startup survey and individual statuses below remain CP020 historical measurements; they were not reclassified or represented as a fresh v0.2 title-screen sweep. Native SDL2 desktop smoke tests passed with virtual devices, but physical input/audio and full gameplay remain outside this scope.
 
+## v0.3 frontend update (CP002)
+
+The v0.3 frontend upgrade leaves all core source files byte-for-byte unchanged. Separately built v0.2 and v0.3 libraries produced identical 120-step regression outputs for all 841 cartridge images (840 loaded, one existing rejected bad dump); the extra Kid Vid audio-tape archive is not a cartridge. All 841 payload SHA-256 values match the historical register. No statuses below were reclassified. See `docs/verification/` for the actual comparison TSVs and 38/38 final automated tests. This is not a fresh full gameplay or visual startup sweep.
+
+## v0.3 release preparation (CP003)
+
+The core files match the CP002 manifest, and the freshly built Release shared library is byte-for-byte identical to CP002. No individual startup statuses or denominators changed. This release preparation does not represent a new visual survey.
+
 ## Scope and results
 
 This is a fresh **title-screen / initial-screen / intended diagnostic-equivalent** compatibility survey of the supplied Atari 2600 collection. It is deliberately not a full-game, controller, audio-fidelity, timing or pixel-accuracy certification. The previous strict individual gameplay certification process has been suspended; no historic PASS values were copied into this table.

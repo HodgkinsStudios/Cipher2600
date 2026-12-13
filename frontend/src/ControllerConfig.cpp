@@ -1,4 +1,5 @@
 #include "Cipher2600/ControllerConfig.hpp"
+#include "Cipher2600/AppPaths.hpp"
 #include "SDL.h"
 #include <filesystem>
 #include <fstream>
@@ -19,7 +20,7 @@ void ControllerConfig::setDefaults(){
  keyboard={special(82),special(81),special(80),special(79),'Z','W','S','A','D','G',special(58),special(59),special(60),'X','C','H','J','1','2','3','4','5','6','7','8','9','V','0','B',special(89),special(90),special(91),special(92),special(93),special(94),special(95),special(96),special(97),special(85),special(98),special(99),special(62),special(65),special(63),special(66),special(67),special(69),'R','T'};
  gamepad={button(11),button(12),button(13),button(14),button(0),button(11),button(12),button(13),button(14),button(0),button(4),button(6),button(3),button(1),button(2),button(1),button(2)};
 }
-std::string ControllerConfig::savePath(){const char* d=getenv("XDG_DATA_HOME"),*h=getenv("HOME");return ((d&&*d?std::filesystem::path(d):h?std::filesystem::path(h)/".local/share":std::filesystem::path("."))/"HodgkinsStudios/Cipher2600/config/controller-v2.ini").string();}
+std::string ControllerConfig::savePath(){return (paths::root()/"config/controller-v2.ini").string();}
 bool ControllerConfig::load(){setDefaults();std::ifstream f(savePath());std::string tag;while(f>>tag){int i,k,a,b,c;if(tag=="bind"&&f>>i>>k>>a>>b>>c){if(i>=0&&i<kSlotCount&&k>=0&&k<1512&&a>=0&&a<=5&&b>=0&&b<256&&c>=-1&&c<=15){keyboard[i]=k;gamepad[i]={static_cast<PadBinding::Kind>(a),b,c};}}else if(tag=="port"&&f>>i>>k>>a){if(i>=0&&i<2){connected[i]=k!=0;boosterEnabled[i]=a==1;drivingEnabled[i]=a==2;paddlesEnabled[i]=a==3;keypadEnabled[i]=a==4;}}else{std::string line;std::getline(f,line);}}return !f.bad();}
 bool ControllerConfig::save()const{std::filesystem::path p(savePath());std::error_code e;std::filesystem::create_directories(p.parent_path(),e);if(e)return false;auto tmp=p;tmp+=".tmp";std::ofstream f(tmp);for(int i=0;i<kSlotCount;++i)f<<"bind "<<i<<' '<<keyboard[i]<<' '<<int(gamepad[i].kind)<<' '<<gamepad[i].code<<' '<<gamepad[i].sign<<'\n';for(int p=0;p<2;++p)f<<"port "<<p<<' '<<connected[p]<<' '<<(keypadEnabled[p]?4:drivingEnabled[p]?2:paddlesEnabled[p]?3:boosterEnabled[p]?1:0)<<'\n';f.close();if(!f)return false;std::filesystem::rename(tmp,p,e);return !e;}
 std::string ControllerConfig::keyName(int k){if(!k)return "UNASSIGNED";if(k<128)return std::string(1,char(k));if(k>=1058&&k<=1069)return "F"+std::to_string(k-1057);switch(k){case 1082:return "UP";case 1081:return "DOWN";case 1080:return "LEFT";case 1079:return "RIGHT";case 1040:return "ENTER";case 1044:return "SPACE";default:return "KEY "+std::to_string(k-1000);}}

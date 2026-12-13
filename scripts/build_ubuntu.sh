@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Cipher2600 v0.2.0: full developer build (active regression tests included).
+# Cipher2600 v0.3.0: full developer build (active regression tests included).
 # For an emulator-only build without tests/static library, use build_emulator.sh.
 set -euo pipefail
 root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"

@@ -1,0 +1,43 @@
+[  2%] Built target Cipher2600_CaptureFiles
+[ 10%] Built target Cipher2600_CoreStatic
+[ 13%] Built target Cipher2600_InputRules
+[  5%] Built target Cipher2600_InputDeviceMock
+[ 18%] Built target Cipher2600_Core
+[ 21%] Built target Cipher2600_CpuFunctional
+[ 23%] Built target Cipher2600_KidVidCaptureFilesTest
+[ 26%] Built target Cipher2600_CpuArithmetic
+[ 27%] Building CXX object CMakeFiles/Cipher2600.dir/frontend/src/Main.cpp.o
+[ 29%] Built target Cipher2600_RiotJoystickWiring
+[ 31%] Built target Cipher2600_AudioVideo
+[ 33%] Built target Cipher2600_BusTiming
+[ 35%] Built target Cipher2600_HardwareAccuracy
+[ 38%] Built target Cipher2600_RegionalAudio
+[ 40%] Built target Cipher2600_CartridgeAccuracy
+[ 42%] Built target Cipher2600_CpuArr
+[ 44%] Built target Cipher2600_BusSequences
+[ 46%] Built target Cipher2600_RiotEdgeCases
+[ 48%] Built target Cipher2600_CAbiSmoke
+[ 51%] Built target Cipher2600_TiaAudioPatterns
+[ 53%] Built target Cipher2600_DrivingController
+[ 55%] Built target Cipher2600_TiaObjects
+[ 57%] Built target Cipher2600_KeypadPaddles
+[ 59%] Built target Cipher2600_DpcFA2
+[ 61%] Built target Cipher2600_CAbiAudioFifo
+[ 64%] Built target Cipher2600_TiaWritePipeline
+[ 66%] Built target Cipher2600_SuperchargerBus
+[ 68%] Built target Cipher2600_VideoPersistence
+[ 70%] Built target Cipher2600_KidVidTransport
+[ 72%] Built target Cipher2600_SuperchargerFSK
+[ 75%] Built target Cipher2600_KidVidEdges
+[ 77%] Built target Cipher2600_KidVidCapture
+[ 79%] Built target Cipher2600_KidVidProbe
+[ 81%] Built target Cipher2600_StartupProbe
+[ 83%] Built target Cipher2600_BoosterGrip
+[ 85%] Built target Cipher2600_KidVidPcmFormats
+[ 88%] Built target Cipher2600_KidVidDesktop
+[ 90%] Built target Cipher2600_RegionalClockSwitch
+[ 92%] Built target Cipher2600_LightGunDesktop
+[ 94%] Built target Cipher2600_LightGun
+[ 96%] Built target Cipher2600_DesktopHost
+[ 97%] Linking CXX executable Cipher2600
+[100%] Built target Cipher2600

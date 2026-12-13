@@ -1,0 +1,107 @@
+name: Verify and package Cipher2600
+
+# Publish the authorized v0.3.0 prerelease only after both test gates pass.
+on:
+  push:
+    branches: [main]
+    paths:
+      - VERSION
+      - .github/workflows/verify-and-package.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: desktop-release
+            config: Release
+            frontend: 'ON'
+            count: 38
+          - name: core-debug
+            config: Debug
+            frontend: 'OFF'
+            count: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build and runtime dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake ninja-build libsdl2-2.0-0 libgtk-3-0t64 libcairo2 libarchive-dev zlib1g-dev python3
+      - name: Configure and build
+        run: |
+          cmake -G Ninja -S . -B build -DCMAKE_BUILD_TYPE=${{ matrix.config }} -DCIPHER2600_BUILD_FRONTEND=${{ matrix.frontend }} -DCIPHER2600_BUILD_STATIC_CORE=ON -DBUILD_TESTING=ON
+          cmake --build build --parallel 2
+      - name: Verify expected test inventory and run tests
+        run: |
+          ctest --test-dir build --show-only=json-v1 > tests.json
+          python3 -c 'import json; assert len(json.load(open("tests.json"))["tests"]) == ${{ matrix.count }}'
+          ctest --test-dir build --output-on-failure --no-tests=error
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tests-${{ matrix.name }}
+          path: build/Testing/Temporary/LastTest.log
+          if-no-files-found: warn
+  package:
+    needs: verify
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create source-only release candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(tr -d '\r\n' < VERSION)
+          test "$version" = '0.3.0'
+          mkdir dist
+          git archive --format=zip --prefix="Cipher2600-${version}/" -o "dist/Cipher2600-${version}-source.zip" HEAD
+          (cd dist && sha256sum *.zip > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Cipher2600-source-release-candidate
+          path: dist/
+          if-no-files-found: error
+
+  publish-prerelease:
+    needs: [verify, package]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    concurrency:
+      group: cipher2600-v0.3.0-prerelease
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: Cipher2600-source-release-candidate
+          path: dist
+      - name: Verify and publish experimental prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(tr -d '\r\n' < VERSION)
+          test "$version" = '0.3.0'
+          tag="v$version"
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $tag already exists; refusing to overwrite."
+            exit 1
+          fi
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null 2>&1; then
+            echo "Tag $tag already exists; refusing to overwrite."
+            exit 1
+          fi
+          awk '/^---$/ {exit} {print}' RELEASE_NOTES.md > dist/prerelease-notes.md
+          gh release create "$tag" "dist/Cipher2600-$version-source.zip" dist/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Cipher2600 v0.3.0 — Frontend Update" --notes-file dist/prerelease-notes.md

@@ -1,0 +1,135 @@
+[ 11%] Built target Cipher2600_CoreStatic
+[ 11%] Built target Cipher2600_Core
+[ 13%] Built target Cipher2600_InputRules
+[ 17%] Built target Cipher2600_InputDeviceMock
+[ 19%] Built target Cipher2600_CpuArithmetic
+[ 22%] Built target Cipher2600_BusTiming
+[ 24%] Built target Cipher2600_AudioVideo
+[ 26%] Built target Cipher2600_HardwareAccuracy
+[ 29%] Built target Cipher2600_RegionalAudio
+[ 31%] Built target Cipher2600_CpuArr
+[ 33%] Built target Cipher2600_CartridgeAccuracy
+[ 36%] Built target Cipher2600_BusSequences
+[ 39%] Built target Cipher2600_RiotEdgeCases
+[ 40%] Built target Cipher2600_CAbiSmoke
+[ 43%] Built target Cipher2600_DrivingController
+[ 45%] Built target Cipher2600_KeypadPaddles
+[ 47%] Built target Cipher2600_TiaAudioPatterns
+[ 50%] Built target Cipher2600_TiaObjects
+[ 52%] Built target Cipher2600_DpcFA2
+[ 55%] Built target Cipher2600_CpuFunctional
+[ 58%] Built target Cipher2600_SuperchargerBus
+[ 60%] Built target Cipher2600_TiaWritePipeline
+[ 62%] Built target Cipher2600_CAbiAudioFifo
+[ 63%] Linking CXX executable Cipher2600_VideoPersistence
+[ 66%] Built target Cipher2600_KidVidTransport
+[ 68%] Built target Cipher2600_SuperchargerFSK
+[ 69%] Built target Cipher2600_VideoPersistence
+[ 70%] Building CXX object CMakeFiles/Cipher2600_KidVidCapture.dir/ci/kidvid_capture.cpp.o
+[ 73%] Built target Cipher2600_KidVidEdges
+[ 75%] Built target Cipher2600_CaptureFiles
+[ 76%] Building CXX object CMakeFiles/Cipher2600_StartupProbe.dir/tools/startup_probe.cpp.o
+[ 77%] Linking CXX executable Cipher2600_KidVidCapture
+[ 77%] Built target Cipher2600_KidVidCapture
+[ 79%] Building CXX object CMakeFiles/Cipher2600_BoosterGrip.dir/ci/booster_grip.cpp.o
+[ 80%] Linking CXX executable Cipher2600_BoosterGrip
+[ 80%] Built target Cipher2600_BoosterGrip
+[ 81%] Building CXX object CMakeFiles/Cipher2600_KidVidPcmFormats.dir/ci/kidvid_pcm_formats.cpp.o
+[ 82%] Linking CXX executable Cipher2600_StartupProbe
+[ 83%] Linking CXX executable Cipher2600_KidVidPcmFormats
+[ 83%] Built target Cipher2600_StartupProbe
+[ 84%] Building CXX object CMakeFiles/Cipher2600_KidVidDesktop.dir/ci/kidvid_desktop.cpp.o
+[ 84%] Built target Cipher2600_KidVidPcmFormats
+[ 86%] Building CXX object CMakeFiles/Cipher2600_RegionalClockSwitch.dir/ci/regional_clock_switch.cpp.o
+[ 87%] Linking CXX executable Cipher2600_RegionalClockSwitch
+[ 87%] Built target Cipher2600_RegionalClockSwitch
+[ 88%] Building CXX object CMakeFiles/Cipher2600_LightGun.dir/ci/lightgun.cpp.o
+[ 89%] Linking CXX executable Cipher2600_KidVidDesktop
+[ 89%] Built target Cipher2600_KidVidDesktop
+[ 90%] Building CXX object CMakeFiles/Cipher2600_LightGunDesktop.dir/ci/lightgun_desktop.cpp.o
+[ 91%] Linking CXX executable Cipher2600_LightGun
+[ 93%] Linking CXX executable Cipher2600_LightGunDesktop
+[ 93%] Built target Cipher2600_LightGun
+[ 95%] Built target Cipher2600_RiotJoystickWiring
+[ 95%] Built target Cipher2600_LightGunDesktop
+[ 96%] Building CXX object CMakeFiles/Cipher2600_KidVidProbe.dir/tools/kidvid_capture_probe.cpp.o
+[ 98%] Built target Cipher2600_KidVidCaptureFilesTest
+[100%] Linking CXX executable Cipher2600_KidVidProbe
+[100%] Built target Cipher2600_KidVidProbe
+Internal ctest changing into directory: /tmp/c2600_cp003_debug
+Test project /tmp/c2600_cp003_debug
+      Start  1: riot_swcha_direction_wiring_both_ports
+      Start  2: controller_hotplug_xbox_raw_joystick
+      Start  3: input_rules_keyboard_gamepad_axes
+      Start  4: cpu_exhaustive_binary_valid_bcd
+ 1/35 Test  #1: riot_swcha_direction_wiring_both_ports .....   Passed    0.01 sec
+ 2/35 Test  #2: controller_hotplug_xbox_raw_joystick .......   Passed    0.01 sec
+ 3/35 Test  #3: input_rules_keyboard_gamepad_axes ..........   Passed    0.01 sec
+      Start  5: cpu_opcode_bus_counts_riot_timers
+      Start  6: synthetic_audio_video
+      Start  7: tia_riot_cartridge_accuracy
+ 4/35 Test  #5: cpu_opcode_bus_counts_riot_timers ..........   Passed    0.16 sec
+      Start  8: regional_audio_cycle_pacing
+ 5/35 Test  #7: tia_riot_cartridge_accuracy ................   Passed    0.17 sec
+      Start  9: cartridge_banking_ram_mirrors
+ 6/35 Test  #9: cartridge_banking_ram_mirrors ..............   Passed    0.21 sec
+      Start 10: cpu_exhaustive_arr
+ 7/35 Test #10: cpu_exhaustive_arr .........................   Passed    0.34 sec
+      Start 11: cpu_bus_address_order_and_partial_bus
+ 8/35 Test #11: cpu_bus_address_order_and_partial_bus ......   Passed    0.01 sec
+      Start 12: riot_timer_wrap_and_port_edges
+ 9/35 Test  #4: cpu_exhaustive_binary_valid_bcd ............   Passed    0.75 sec
+      Start 13: c11_abi_v1_consumer
+10/35 Test #13: c11_abi_v1_consumer ........................   Passed    0.01 sec
+      Start 14: driving_controller_pin_states
+11/35 Test  #6: synthetic_audio_video ......................   Passed    0.78 sec
+      Start 15: keypad_matrix_and_paddle_rc
+12/35 Test #14: driving_controller_pin_states ..............   Passed    0.04 sec
+      Start 16: tia_audio_all_modes_and_dividers
+13/35 Test #12: riot_timer_wrap_and_port_edges .............   Passed    0.55 sec
+      Start 17: tia_object_copy_serializers
+14/35 Test #17: tia_object_copy_serializers ................   Passed    0.35 sec
+      Start 18: dpc_fetchers_draw_line_fa2_flash
+15/35 Test #18: dpc_fetchers_draw_line_fa2_flash ...........   Passed    0.01 sec
+      Start 19: c11_bounded_audio_fifo
+16/35 Test #16: tia_audio_all_modes_and_dividers ...........   Passed    0.95 sec
+      Start 20: supercharger_bus_and_tape
+17/35 Test #20: supercharger_bus_and_tape ..................   Passed    0.01 sec
+      Start 21: tia_register_pipeline_and_pending_decode
+18/35 Test  #8: regional_audio_cycle_pacing ................   Passed    1.77 sec
+      Start 22: video_two_frame_display_persistence
+19/35 Test #22: video_two_frame_display_persistence ........   Passed    0.01 sec
+      Start 23: kidvid_motor_pin4_and_voice_transport
+20/35 Test #23: kidvid_motor_pin4_and_voice_transport ......   Passed    0.01 sec
+      Start 24: supercharger_fsk_and_firmware_modes
+21/35 Test #19: c11_bounded_audio_fifo .....................   Passed    2.47 sec
+      Start 25: kidvid_stereo_capture_hysteresis
+22/35 Test #25: kidvid_stereo_capture_hysteresis ...........   Passed    0.01 sec
+      Start 26: kidvid_timestamped_edges_and_transport
+23/35 Test #26: kidvid_timestamped_edges_and_transport .....   Passed    0.00 sec
+      Start 27: kidvid_capture_file_validation
+24/35 Test #27: kidvid_capture_file_validation .............   Passed    0.00 sec
+      Start 28: kidvid_capture_probe_end_to_end
+25/35 Test #24: supercharger_fsk_and_firmware_modes ........   Passed    2.62 sec
+      Start 29: startup_probe_end_to_end
+26/35 Test #28: kidvid_capture_probe_end_to_end ............   Passed    1.57 sec
+      Start 30: booster_grip_pin_states
+27/35 Test #30: booster_grip_pin_states ....................   Passed    0.16 sec
+      Start 31: kidvid_integer_pcm_and_extensible_wave
+28/35 Test #31: kidvid_integer_pcm_and_extensible_wave .....   Passed    0.15 sec
+      Start 32: kidvid_desktop_mount_and_voice_mix
+29/35 Test #32: kidvid_desktop_mount_and_voice_mix .........   Passed    0.25 sec
+      Start 33: live_regional_clock_continuity
+30/35 Test #33: live_regional_clock_continuity .............   Passed    0.80 sec
+      Start 34: lightgun_optical_beam
+31/35 Test #34: lightgun_optical_beam ......................   Passed    0.09 sec
+      Start 35: desktop_lightgun_viewport_mapping
+32/35 Test #35: desktop_lightgun_viewport_mapping ..........   Passed    0.00 sec
+33/35 Test #29: startup_probe_end_to_end ...................   Passed    2.69 sec
+34/35 Test #21: tia_register_pipeline_and_pending_decode ...   Passed    7.12 sec
+35/35 Test #15: keypad_matrix_and_paddle_rc ................   Passed    9.13 sec
+
+100% tests passed, 0 tests failed out of 35
+
+Total Test time (real) =   9.94 sec
+EXIT=0

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(Cipher2600 VERSION 0.2.0 LANGUAGES C CXX)
+project(Cipher2600 VERSION 0.3.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -21,7 +21,7 @@ target_include_directories(Cipher2600_Core PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/core/include>
   $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
 target_compile_definitions(Cipher2600_Core PRIVATE CIPHER2600_CORE_EXPORTS=1)
-set_target_properties(Cipher2600_Core PROPERTIES VERSION 0.2.0 SOVERSION 3
+set_target_properties(Cipher2600_Core PROPERTIES VERSION 0.3.0 SOVERSION 3
   OUTPUT_NAME Cipher2600_Core)
 if(MSVC)
   target_compile_options(Cipher2600_Core PRIVATE /W4)
@@ -39,7 +39,7 @@ endif()
 
 if(CIPHER2600_BUILD_FRONTEND)
   if(NOT UNIX OR APPLE)
-    message(FATAL_ERROR "The v0.2 desktop is Linux-only; use CIPHER2600_BUILD_FRONTEND=OFF elsewhere.")
+    message(FATAL_ERROR "The v0.3 desktop is Linux-only; use CIPHER2600_BUILD_FRONTEND=OFF elsewhere.")
   endif()
   find_package(LibArchive REQUIRED)
   find_package(ZLIB REQUIRED)
@@ -83,6 +83,15 @@ if(BUILD_TESTING)
   add_executable(Cipher2600_InputRules ci/input_rules.cpp)
   target_include_directories(Cipher2600_InputRules PRIVATE frontend/include)
   add_test(NAME input_rules_keyboard_gamepad_axes COMMAND Cipher2600_InputRules)
+
+  # These two test programs use assert(); keep checks active in Release.
+  foreach(test_target Cipher2600_InputDeviceMock Cipher2600_InputRules)
+    if(MSVC)
+      target_compile_options(${test_target} PRIVATE /UNDEBUG)
+    else()
+      target_compile_options(${test_target} PRIVATE -UNDEBUG)
+    endif()
+  endforeach()
 endif()
 if(BUILD_TESTING)
   add_executable(Cipher2600_CpuArithmetic ci/cpu_arithmetic.cpp)
@@ -295,5 +304,12 @@ if(BUILD_TESTING AND CIPHER2600_BUILD_FRONTEND)
   if(Python3_Interpreter_FOUND)
     add_test(NAME desktop_native_smoke COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/ci/desktop_smoke.py $<TARGET_FILE:Cipher2600>)
     set_tests_properties(desktop_native_smoke PROPERTIES TIMEOUT 90)
+  endif()
+endif()
+
+if(BUILD_TESTING AND CIPHER2600_BUILD_FRONTEND)
+  find_package(Python3 COMPONENTS Interpreter QUIET)
+  if(Python3_Interpreter_FOUND)
+    add_test(NAME desktop_v030_themes_paths_and_views COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/ci/desktop_v030.py $<TARGET_FILE:Cipher2600>)
   endif()
 endif()

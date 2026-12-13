@@ -1,0 +1,16 @@
+-- Install configuration: "Release"
+-- Installing: /tmp/c2600_cp003_install/bin/Cipher2600
+-- Set non-toolchain portion of runtime path of "/tmp/c2600_cp003_install/bin/Cipher2600" to "$ORIGIN/../lib"
+-- Installing: /tmp/c2600_cp003_install/share/icons/hicolor/256x256/apps/Cipher2600.png
+-- Installing: /tmp/c2600_cp003_install/share/applications/Cipher2600.desktop
+-- Installing: /tmp/c2600_cp003_install/lib/libCipher2600_Core.so.0.3.0
+-- Installing: /tmp/c2600_cp003_install/lib/libCipher2600_Core.so.3
+-- Installing: /tmp/c2600_cp003_install/lib/libCipher2600_Core.so
+-- Installing: /tmp/c2600_cp003_install/lib/libCipher2600_Core.a
+-- Installing: /tmp/c2600_cp003_install/include/Cipher2600
+-- Installing: /tmp/c2600_cp003_install/include/Cipher2600/detail
+-- Installing: /tmp/c2600_cp003_install/include/Cipher2600/detail/PcmWave.hpp
+-- Installing: /tmp/c2600_cp003_install/include/Cipher2600/Hardware.hpp
+-- Installing: /tmp/c2600_cp003_install/include/Cipher2600/CAPI.h
+-- Installing: /tmp/c2600_cp003_install/lib/cmake/Cipher2600/Cipher2600CoreTargets.cmake
+-- Installing: /tmp/c2600_cp003_install/lib/cmake/Cipher2600/Cipher2600CoreTargets-release.cmake

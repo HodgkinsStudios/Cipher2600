@@ -1,5 +1,6 @@
 #pragma once
 #include "Cipher2600/Hardware.hpp"
+#include "Cipher2600/AppPaths.hpp"
 #include <zlib.h>
 #include <algorithm>
 #include <array>
@@ -24,7 +25,7 @@ using namespace cipher2600;
 inline Bytes read(const fs::path& p,size_t limit=64*1024*1024){std::error_code ec;auto n=fs::file_size(p,ec);if(ec||!n||n>limit)return {};Bytes b(size_t(n),0);std::ifstream f(p,std::ios::binary);if(!f.read(reinterpret_cast<char*>(b.data()),b.size()))return {};return b;}
 inline bool atomicWrite(const fs::path& p,const Bytes& b){std::error_code ec;fs::create_directories(p.parent_path(),ec);if(ec)return false;std::string tmp=p.string()+".tmp-XXXXXX";int fd=mkstemp(tmp.data());if(fd<0)return false;FILE* f=fdopen(fd,"wb");bool ok=false;if(f){bool w=fwrite(b.data(),1,b.size(),f)==b.size(),fl=fflush(f)==0,cl=fclose(f)==0;ok=w&&fl&&cl;}else close(fd);if(ok){fs::rename(tmp,p,ec);ok=!ec;}if(!ok)fs::remove(tmp,ec);return ok;}
 inline bool atomicText(const fs::path& p,const std::string& t){return atomicWrite(p,Bytes(t.begin(),t.end()));}
-inline fs::path dataRoot(){const char* d=getenv("XDG_DATA_HOME"),*h=getenv("HOME");return (d&&*d?fs::path(d):h&&*h?fs::path(h)/".local/share":fs::path("."))/"HodgkinsStudios/Cipher2600";}
+inline fs::path dataRoot(){return cipher2600::paths::root();}
 inline std::string lower(std::string t){for(char& c:t)c=char(std::tolower(static_cast<unsigned char>(c)));return t;}
 inline std::string hex(unsigned v,int w){std::ostringstream o;o<<std::uppercase<<std::hex<<std::setfill('0')<<std::setw(w)<<v;return o.str();}
 inline std::string safe(std::string t){for(char& c:t)if(!std::isalnum(static_cast<unsigned char>(c))&&c!='-'&&c!='_')c='_';if(t.size()>96)t.resize(96);return t.empty()?"2600":t;}

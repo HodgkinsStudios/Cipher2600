@@ -11,6 +11,7 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include "DesktopStyle.hpp"
 namespace desktop {
 enum PadBindingKind {
     PAD_BIND_NONE = 0,
@@ -71,6 +72,7 @@ struct SDLApi {
     int (*UpdateTexture)(SDL_Texture*, const SDL_Rect*, const void*, int);
     int (*SetRenderDrawColor)(SDL_Renderer*, Uint8, Uint8, Uint8, Uint8);
     int (*SetRenderDrawBlendMode)(SDL_Renderer*, int);
+    int (*SetTextureBlendMode)(SDL_Texture*, int);
     int (*RenderClear)(SDL_Renderer*);
     int (*RenderCopy)(SDL_Renderer*, SDL_Texture*, const SDL_Rect*, const SDL_Rect*);
     int (*RenderFillRect)(SDL_Renderer*, const SDL_Rect*);
@@ -126,7 +128,7 @@ struct SDLApi {
         GetWindowID = NULL; GetWindowSize = NULL;
         CreateRenderer = NULL; DestroyRenderer = NULL; CreateTexture = NULL;
         DestroyTexture = NULL; UpdateTexture = NULL; SetRenderDrawColor = NULL;
-        SetRenderDrawBlendMode = NULL; RenderClear = NULL; RenderCopy = NULL;
+        SetTextureBlendMode = NULL; SetRenderDrawBlendMode = NULL; RenderClear = NULL; RenderCopy = NULL;
         RenderFillRect = NULL; RenderDrawRect = NULL; RenderDrawLine = NULL; RenderReadPixels = NULL;
         RenderPresent = NULL; GetRendererOutputSize = NULL; PollEvent = NULL;
         GetKeyboardState = NULL; Delay = NULL; GetPerformanceCounter = NULL;
@@ -179,7 +181,7 @@ struct SDLApi {
         LOAD_SDL(GetWindowID); LOAD_SDL(GetWindowSize);
         LOAD_SDL(CreateRenderer); LOAD_SDL(DestroyRenderer); LOAD_SDL(CreateTexture);
         LOAD_SDL(DestroyTexture); LOAD_SDL(UpdateTexture); LOAD_SDL(SetRenderDrawColor);
-        LOAD_SDL(SetRenderDrawBlendMode); LOAD_SDL(RenderClear); LOAD_SDL(RenderCopy);
+        LOAD_SDL(SetTextureBlendMode); LOAD_SDL(SetRenderDrawBlendMode); LOAD_SDL(RenderClear); LOAD_SDL(RenderCopy);
         LOAD_SDL(RenderFillRect); LOAD_SDL(RenderDrawRect); LOAD_SDL(RenderDrawLine);
         LOAD_SDL(RenderReadPixels);
         LOAD_SDL(RenderPresent); LOAD_SDL(GetRendererOutputSize); LOAD_SDL(PollEvent);
@@ -478,7 +480,7 @@ const uint8_t* glyph(char c) {
     return blank;
 }
 
-int textWidth(const std::string& text, int scale = 2) { return static_cast<int>(text.size()) * 6 * scale; }
+int textWidth(const std::string& text, int scale = 2) { return static_cast<int>(text.size()) * (scale==1?7:scale==2?8:scale==3?12:17); }
 
 bool pointInRect(int x, int y, const SDL_Rect& r) {
     return x >= r.x && y >= r.y && x < r.x + r.w && y < r.y + r.h;
@@ -593,7 +595,10 @@ char scancodeCharacter(SDL_Scancode key, bool shift) {
 
 void drawText(SDLApi& sdl, SDL_Renderer* renderer, int x, int y, const std::string& text, int scale,
               Uint8 red, Uint8 green, Uint8 blue, Uint8 alpha = 255) {
-    sdl.SetRenderDrawColor(renderer, red, green, blue, alpha);
+    const auto c=ink(red,green,blue); auto label=labelCase(text);
+    if(textCache.draw(sdl,renderer,x,y,label,scale,c,alpha))return;
+    scale=scale>=3?2:1;
+    sdl.SetRenderDrawColor(renderer,c.r,c.g,c.b,alpha);
     int cursor = x;
     for (size_t i = 0; i < text.size(); ++i) {
         const uint8_t* rows = glyph(text[i]);
@@ -607,24 +612,11 @@ void drawText(SDLApi& sdl, SDL_Renderer* renderer, int x, int y, const std::stri
     }
 }
 
-void drawPanel(SDLApi& sdl, SDL_Renderer* renderer, const SDL_Rect& rect, Uint8 r = 12, Uint8 g = 20, Uint8 b = 32) {
-    sdl.SetRenderDrawColor(renderer, r, g, b, 255); sdl.RenderFillRect(renderer, &rect);
-    sdl.SetRenderDrawColor(renderer, 78, 139, 196, 255); sdl.RenderDrawRect(renderer, &rect);
-}
-
-void drawButton(SDLApi& sdl, SDL_Renderer* renderer, const SDL_Rect& rect, const std::string& label, bool hot = false) {
-    sdl.SetRenderDrawColor(renderer, hot ? 45 : 28, hot ? 102 : 58, hot ? 150 : 86, 255); sdl.RenderFillRect(renderer, &rect);
-    sdl.SetRenderDrawColor(renderer, hot ? 170 : 96, hot ? 220 : 158, 255, 255); sdl.RenderDrawRect(renderer, &rect);
-    int scale = rect.w >= textWidth(label, 2) + 16 ? 2 : 1;
-    drawText(sdl, renderer, rect.x + std::max(6, (rect.w - textWidth(label, scale)) / 2), rect.y + (rect.h - 7 * scale) / 2, label, scale, 238, 244, 250);
-}
-
-void drawTextBox(SDLApi& sdl, SDL_Renderer* renderer, const SDL_Rect& rect, const std::string& label, const std::string& value, bool active) {
-    drawText(sdl, renderer, rect.x, rect.y - 23, label, 2, 150, 195, 230);
-    sdl.SetRenderDrawColor(renderer, active ? 22 : 8, active ? 55 : 18, active ? 82 : 28, 255); sdl.RenderFillRect(renderer, &rect);
-    sdl.SetRenderDrawColor(renderer, active ? 255 : 86, active ? 210 : 144, active ? 90 : 190, 255); sdl.RenderDrawRect(renderer, &rect);
-    drawText(sdl, renderer, rect.x + 10, rect.y + 11, value + (active ? "_" : ""), 2, 235, 242, 248);
-}
+inline void fill(SDLApi& s,SDL_Renderer* r,SDL_Rect rect,Color c){s.SetRenderDrawColor(r,c.r,c.g,c.b,255);s.RenderFillRect(r,&rect);}
+inline void outline(SDLApi& s,SDL_Renderer* r,SDL_Rect rect,Color c){s.SetRenderDrawColor(r,c.r,c.g,c.b,255);s.RenderDrawRect(r,&rect);}
+void drawPanel(SDLApi& sdl, SDL_Renderer* renderer, const SDL_Rect& rect, Uint8 r=12, Uint8 g=20, Uint8 b=32){fill(sdl,renderer,rect,panelColor(r,g,b));outline(sdl,renderer,rect,theme().border);}
+void drawButton(SDLApi& sdl, SDL_Renderer* renderer,const SDL_Rect& rect,const std::string& label,bool hot=false){fill(sdl,renderer,rect,hot?theme().hover:theme().field);outline(sdl,renderer,rect,hot?theme().accent:theme().border);int scale=rect.w>=textWidth(label,2)+16?2:1;drawText(sdl,renderer,rect.x+std::max(6,(rect.w-textWidth(label,scale))/2),rect.y+(rect.h-fontSize(scale))/2,label,scale,238,244,250);}
+void drawTextBox(SDLApi& sdl,SDL_Renderer* renderer,const SDL_Rect& rect,const std::string& label,const std::string& value,bool active){drawText(sdl,renderer,rect.x,rect.y-23,label,2,180,195,210);fill(sdl,renderer,rect,theme().field);outline(sdl,renderer,rect,active?theme().accent:theme().border);drawText(sdl,renderer,rect.x+10,rect.y+11,value+(active?"_":""),2,235,242,248);}
 
 // Display the native desktop file/folder chooser. No embedded file browser.
 // Linux uses the desktop's file chooser (zenity or KDE kdialog), macOS uses

@@ -1,0 +1,7 @@
+Two assertion-based input targets explicitly compiled with -O3 -DNDEBUG -UNDEBUG and run successfully (exit 0 each).
+Fresh CP003 shared library SHA-256 matches CP002:
+d9a624f856afa5e40cc71ce6b2035fb5933739a006258e63a2c61ed79bcce3dd  /tmp/c2600_cp003_fresh/libCipher2600_Core.so.0.3.0
+d9a624f856afa5e40cc71ce6b2035fb5933739a006258e63a2c61ed79bcce3dd  /tmp/c2600_new/libCipher2600_Core.so.0.3.0
+Installed AVI streams:
+stream|codec_name=rawvideo|width=160|height=215
+stream|codec_name=pcm_s16le|sample_rate=31400|channels=1

@@ -18,6 +18,8 @@
   <Unit filename="../frontend/include/Cipher2600/KidVidDesktop.hpp" />
   <Unit filename="../frontend/include/Cipher2600/LightGunDesktop.hpp" />
   <Unit filename="../frontend/include/Cipher2600/VideoLayout.hpp" />
+  <Unit filename="../frontend/include/DesktopStyle.hpp" />
+  <Unit filename="../frontend/include/Cipher2600/AppPaths.hpp" />
   <Unit filename="../frontend/include/DesktopUi.hpp" />
   <Unit filename="../frontend/include/HostFeatures.hpp" />
   <Unit filename="../frontend/include/LogoData.hpp" />

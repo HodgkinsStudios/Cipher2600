@@ -17,7 +17,7 @@ Atari, Atari 2600 and associated marks are used solely to identify the system be
 - **CipherSMS/CipherNES desktop components:** reused SDL UI primitives, minimal ABI declarations and native chooser retain their MIT notice in [FRONTEND_MIT_LICENSE.txt](FRONTEND_MIT_LICENSE.txt).
 - **SDL2:** Separate rendering/input/audio runtime dependency. Refer to its upstream licence and notices.
 - **libarchive:** Archive-loading dependency for the desktop. Refer to its upstream licence and notices.
-- **GTK3 and zlib:** file chooser runtime and compression/checksum dependency; upstream licences apply.
+- **GTK3, Cairo and zlib:** file chooser, optional text rendering runtime and compression/checksum dependency; upstream licences apply.
 - **Stella:** A distinct Atari 2600 emulator that served as a private reference in earlier development. No Stella code or third-party test ROMs are distributed in this source tree; no unverified code provenance claims are made about other checkpoints. Review licence compatibility carefully before incorporating external code.
 
 Anyone distributing compiled binaries must review their dependency licences and applicable third-party notices. This document is a project notice, not legal advice.

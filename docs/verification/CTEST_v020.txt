@@ -1,0 +1,80 @@
+Internal ctest changing into directory: /tmp/c2600_base
+Test project /tmp/c2600_base
+      Start  1: riot_swcha_direction_wiring_both_ports
+ 1/37 Test  #1: riot_swcha_direction_wiring_both_ports .....   Passed    0.00 sec
+      Start  2: controller_hotplug_xbox_raw_joystick
+ 2/37 Test  #2: controller_hotplug_xbox_raw_joystick .......   Passed    0.00 sec
+      Start  3: input_rules_keyboard_gamepad_axes
+ 3/37 Test  #3: input_rules_keyboard_gamepad_axes ..........   Passed    0.00 sec
+      Start  4: cpu_exhaustive_binary_valid_bcd
+ 4/37 Test  #4: cpu_exhaustive_binary_valid_bcd ............   Passed    0.11 sec
+      Start  5: cpu_opcode_bus_counts_riot_timers
+ 5/37 Test  #5: cpu_opcode_bus_counts_riot_timers ..........   Passed    0.01 sec
+      Start  6: synthetic_audio_video
+ 6/37 Test  #6: synthetic_audio_video ......................   Passed    0.09 sec
+      Start  7: tia_riot_cartridge_accuracy
+ 7/37 Test  #7: tia_riot_cartridge_accuracy ................   Passed    0.01 sec
+      Start  8: regional_audio_cycle_pacing
+ 8/37 Test  #8: regional_audio_cycle_pacing ................   Passed    0.17 sec
+      Start  9: cartridge_banking_ram_mirrors
+ 9/37 Test  #9: cartridge_banking_ram_mirrors ..............   Passed    0.01 sec
+      Start 10: cpu_exhaustive_arr
+10/37 Test #10: cpu_exhaustive_arr .........................   Passed    0.07 sec
+      Start 11: cpu_bus_address_order_and_partial_bus
+11/37 Test #11: cpu_bus_address_order_and_partial_bus ......   Passed    0.01 sec
+      Start 12: riot_timer_wrap_and_port_edges
+12/37 Test #12: riot_timer_wrap_and_port_edges .............   Passed    0.12 sec
+      Start 13: c11_abi_v1_consumer
+13/37 Test #13: c11_abi_v1_consumer ........................   Passed    0.00 sec
+      Start 14: driving_controller_pin_states
+14/37 Test #14: driving_controller_pin_states ..............   Passed    0.01 sec
+      Start 15: keypad_matrix_and_paddle_rc
+15/37 Test #15: keypad_matrix_and_paddle_rc ................   Passed    1.30 sec
+      Start 16: tia_audio_all_modes_and_dividers
+16/37 Test #16: tia_audio_all_modes_and_dividers ...........   Passed    0.12 sec
+      Start 17: tia_object_copy_serializers
+17/37 Test #17: tia_object_copy_serializers ................   Passed    0.07 sec
+      Start 18: dpc_fetchers_draw_line_fa2_flash
+18/37 Test #18: dpc_fetchers_draw_line_fa2_flash ...........   Passed    0.01 sec
+      Start 19: c11_bounded_audio_fifo
+19/37 Test #19: c11_bounded_audio_fifo .....................   Passed    0.65 sec
+      Start 20: supercharger_bus_and_tape
+20/37 Test #20: supercharger_bus_and_tape ..................   Passed    0.01 sec
+      Start 21: tia_register_pipeline_and_pending_decode
+21/37 Test #21: tia_register_pipeline_and_pending_decode ...   Passed    0.82 sec
+      Start 22: video_two_frame_display_persistence
+22/37 Test #22: video_two_frame_display_persistence ........   Passed    0.01 sec
+      Start 23: kidvid_motor_pin4_and_voice_transport
+23/37 Test #23: kidvid_motor_pin4_and_voice_transport ......   Passed    0.01 sec
+      Start 24: supercharger_fsk_and_firmware_modes
+24/37 Test #24: supercharger_fsk_and_firmware_modes ........   Passed    0.34 sec
+      Start 25: kidvid_stereo_capture_hysteresis
+25/37 Test #25: kidvid_stereo_capture_hysteresis ...........   Passed    0.00 sec
+      Start 26: kidvid_timestamped_edges_and_transport
+26/37 Test #26: kidvid_timestamped_edges_and_transport .....   Passed    0.00 sec
+      Start 27: kidvid_capture_file_validation
+27/37 Test #27: kidvid_capture_file_validation .............   Passed    0.00 sec
+      Start 28: kidvid_capture_probe_end_to_end
+28/37 Test #28: kidvid_capture_probe_end_to_end ............   Passed    1.12 sec
+      Start 29: startup_probe_end_to_end
+29/37 Test #29: startup_probe_end_to_end ...................   Passed    1.40 sec
+      Start 30: booster_grip_pin_states
+30/37 Test #30: booster_grip_pin_states ....................   Passed    0.02 sec
+      Start 31: kidvid_integer_pcm_and_extensible_wave
+31/37 Test #31: kidvid_integer_pcm_and_extensible_wave .....   Passed    0.06 sec
+      Start 32: kidvid_desktop_mount_and_voice_mix
+32/37 Test #32: kidvid_desktop_mount_and_voice_mix .........   Passed    0.02 sec
+      Start 33: live_regional_clock_continuity
+33/37 Test #33: live_regional_clock_continuity .............   Passed    0.08 sec
+      Start 34: lightgun_optical_beam
+34/37 Test #34: lightgun_optical_beam ......................   Passed    0.02 sec
+      Start 35: desktop_lightgun_viewport_mapping
+35/37 Test #35: desktop_lightgun_viewport_mapping ..........   Passed    0.00 sec
+      Start 36: desktop_journal_rewind_audio_and_cheats
+36/37 Test #36: desktop_journal_rewind_audio_and_cheats ....   Passed    0.33 sec
+      Start 37: desktop_native_smoke
+37/37 Test #37: desktop_native_smoke .......................   Passed    3.51 sec
+
+100% tests passed, 0 tests failed out of 37
+
+Total Test time (real) =  10.55 sec

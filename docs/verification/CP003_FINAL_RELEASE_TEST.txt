@@ -1,0 +1,92 @@
+[0/1] Re-running CMake...
+-- Configuring done (95.5s)
+-- Generating done (0.3s)
+-- Build files have been written to: /tmp/c2600_cp003_fresh
+[1/6] Building CXX object CMakeFiles/Cipher2600_InputRules.dir/ci/input_rules.cpp.o
+[2/6] Linking CXX executable Cipher2600_InputRules
+[3/6] Building CXX object CMakeFiles/Cipher2600_InputDeviceMock.dir/ci/input_device_mock.cpp.o
+[4/6] Building CXX object CMakeFiles/Cipher2600_InputDeviceMock.dir/frontend/src/InputManager.cpp.o
+[5/6] Linking CXX executable Cipher2600_InputDeviceMock
+Internal ctest changing into directory: /tmp/c2600_cp003_fresh
+Test project /tmp/c2600_cp003_fresh
+      Start 37: desktop_native_smoke
+      Start 38: desktop_v030_themes_paths_and_views
+      Start 29: startup_probe_end_to_end
+      Start 21: tia_register_pipeline_and_pending_decode
+ 1/38 Test #21: tia_register_pipeline_and_pending_decode ...   Passed    6.39 sec
+      Start 15: keypad_matrix_and_paddle_rc
+ 2/38 Test #29: startup_probe_end_to_end ...................   Passed   10.27 sec
+      Start 28: kidvid_capture_probe_end_to_end
+ 3/38 Test #38: desktop_v030_themes_paths_and_views ........   Passed   11.89 sec
+      Start 24: supercharger_fsk_and_firmware_modes
+ 4/38 Test #24: supercharger_fsk_and_firmware_modes ........   Passed    2.75 sec
+      Start  8: regional_audio_cycle_pacing
+ 5/38 Test  #8: regional_audio_cycle_pacing ................   Passed    0.55 sec
+      Start 19: c11_bounded_audio_fifo
+ 6/38 Test #15: keypad_matrix_and_paddle_rc ................   Passed   10.41 sec
+      Start 17: tia_object_copy_serializers
+ 7/38 Test #17: tia_object_copy_serializers ................   Passed    0.19 sec
+      Start  6: synthetic_audio_video
+ 8/38 Test  #6: synthetic_audio_video ......................   Passed    0.20 sec
+      Start 36: desktop_journal_rewind_audio_and_cheats
+ 9/38 Test #36: desktop_journal_rewind_audio_and_cheats ....   Passed    0.57 sec
+      Start  4: cpu_exhaustive_binary_valid_bcd
+10/38 Test  #4: cpu_exhaustive_binary_valid_bcd ............   Passed    0.70 sec
+      Start 12: riot_timer_wrap_and_port_edges
+11/38 Test #12: riot_timer_wrap_and_port_edges .............   Passed    1.03 sec
+      Start 16: tia_audio_all_modes_and_dividers
+12/38 Test #16: tia_audio_all_modes_and_dividers ...........   Passed    0.37 sec
+      Start 10: cpu_exhaustive_arr
+13/38 Test #28: kidvid_capture_probe_end_to_end ............   Passed   10.22 sec
+      Start 33: live_regional_clock_continuity
+14/38 Test #10: cpu_exhaustive_arr .........................   Passed    0.64 sec
+      Start 23: kidvid_motor_pin4_and_voice_transport
+15/38 Test #23: kidvid_motor_pin4_and_voice_transport ......   Passed    0.02 sec
+      Start 32: kidvid_desktop_mount_and_voice_mix
+16/38 Test #32: kidvid_desktop_mount_and_voice_mix .........   Passed    0.06 sec
+      Start 22: video_two_frame_display_persistence
+17/38 Test #22: video_two_frame_display_persistence ........   Passed    0.02 sec
+      Start  5: cpu_opcode_bus_counts_riot_timers
+18/38 Test  #5: cpu_opcode_bus_counts_riot_timers ..........   Passed    0.04 sec
+      Start  3: input_rules_keyboard_gamepad_axes
+19/38 Test  #3: input_rules_keyboard_gamepad_axes ..........   Passed    0.01 sec
+      Start 34: lightgun_optical_beam
+20/38 Test #34: lightgun_optical_beam ......................   Passed    0.09 sec
+      Start  7: tia_riot_cartridge_accuracy
+21/38 Test  #7: tia_riot_cartridge_accuracy ................   Passed    0.10 sec
+      Start  1: riot_swcha_direction_wiring_both_ports
+22/38 Test  #1: riot_swcha_direction_wiring_both_ports .....   Passed    0.01 sec
+      Start 30: booster_grip_pin_states
+23/38 Test #30: booster_grip_pin_states ....................   Passed    0.04 sec
+      Start  2: controller_hotplug_xbox_raw_joystick
+24/38 Test  #2: controller_hotplug_xbox_raw_joystick .......   Passed    0.02 sec
+      Start  9: cartridge_banking_ram_mirrors
+25/38 Test #33: live_regional_clock_continuity .............   Passed    0.50 sec
+      Start 14: driving_controller_pin_states
+26/38 Test #14: driving_controller_pin_states ..............   Passed    0.01 sec
+      Start 18: dpc_fetchers_draw_line_fa2_flash
+27/38 Test #18: dpc_fetchers_draw_line_fa2_flash ...........   Passed    0.03 sec
+      Start 20: supercharger_bus_and_tape
+28/38 Test  #9: cartridge_banking_ram_mirrors ..............   Passed    0.05 sec
+      Start 25: kidvid_stereo_capture_hysteresis
+29/38 Test #25: kidvid_stereo_capture_hysteresis ...........   Passed    0.01 sec
+      Start 31: kidvid_integer_pcm_and_extensible_wave
+30/38 Test #20: supercharger_bus_and_tape ..................   Passed    0.05 sec
+      Start 11: cpu_bus_address_order_and_partial_bus
+31/38 Test #11: cpu_bus_address_order_and_partial_bus ......   Passed    0.02 sec
+      Start 26: kidvid_timestamped_edges_and_transport
+32/38 Test #19: c11_bounded_audio_fifo .....................   Passed    5.92 sec
+33/38 Test #31: kidvid_integer_pcm_and_extensible_wave .....   Passed    0.07 sec
+      Start 27: kidvid_capture_file_validation
+      Start 13: c11_abi_v1_consumer
+34/38 Test #27: kidvid_capture_file_validation .............   Passed    0.01 sec
+      Start 35: desktop_lightgun_viewport_mapping
+35/38 Test #26: kidvid_timestamped_edges_and_transport .....   Passed    0.03 sec
+36/38 Test #13: c11_abi_v1_consumer ........................   Passed    0.01 sec
+37/38 Test #35: desktop_lightgun_viewport_mapping ..........   Passed    0.01 sec
+38/38 Test #37: desktop_native_smoke .......................   Passed   24.16 sec
+
+100% tests passed, 0 tests failed out of 38
+
+Total Test time (real) =  24.19 sec
+EXIT=0
