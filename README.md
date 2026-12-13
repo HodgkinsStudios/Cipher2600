@@ -1,79 +1,123 @@
 <p align="center">
-  <img src="assets/branding/Cipher2600_Badge.png" alt="Cipher2600 — HodgkinsStudios Atari 2600 emulator logo" width="460">
+  <img src="assets/branding/Cipher2600_Badge.png" width="240" alt="Cipher2600 logo" />
 </p>
-
 <h1 align="center">Cipher2600</h1>
-<p align="center"><strong>Atari 2600 emulation, built in C++17 for Linux.</strong></p>
+<p align="center"><strong>Atari 2600 and VCS emulation for Linux</strong><br />Independent C++17 core · SDL2 desktop frontend · Reproducible hardware testing</p>
 <p align="center">
-  <strong>v0.3.0 · Frontend Update (Experimental Alpha)</strong> · Ubuntu / Code::Blocks · Standalone C ABI v1
+  <a href="https://github.com/HodgkinsStudios/Cipher2600/releases/tag/v0.3.0"><img alt="Version v0.3.0 experimental alpha" src="https://img.shields.io/badge/version-v0.3.0%20alpha-2563eb?style=flat-square" /></a>
+  <img alt="Linux x86-64" src="https://img.shields.io/badge/platform-Linux%20x86--64-475569?style=flat-square" />
+  <img alt="C++17" src="https://img.shields.io/badge/language-C%2B%2B17-00599C?style=flat-square" />
+  <a href="COMPATIBILITY.md"><img alt="Eligible startup compatibility 839 of 839" src="https://img.shields.io/badge/eligible%20startup-839%2F839-16803c?style=flat-square" /></a>
+  <a href="COPYRIGHT.md"><img alt="Source-available, all rights reserved" src="https://img.shields.io/badge/license-Source--available-64748b?style=flat-square" /></a>
 </p>
 <p align="center">
-  <a href="#quick-start">Quick start</a> ·
-  <a href="#features">Features</a> ·
-  <a href="#controls">Controls</a> ·
-  <a href="#project-status">Status</a> ·
-  <a href="#documentation">Documentation</a>
+  <a href="https://github.com/HodgkinsStudios/Cipher2600/releases/tag/v0.3.0"><strong>Download</strong></a> ·
+  <a href="docs/MANUAL.md">User guide</a> ·
+  <a href="#build-from-source">Build from source</a> ·
+  <a href="#documentation">Documentation</a> ·
+  <a href="RELEASE_NOTES.md">Release notes</a> ·
+  <a href="#compatibility">Compatibility</a>
 </p>
 
----
+## Overview
 
-**Cipher2600** is a HodgkinsStudios Atari 2600 / VCS emulator with an independent C++17 core and a CipherNES-inspired SDL2 desktop. Version 0.3 introduces shared desktop themes, antialiased text, six menus, categorized preferences, per-port controller tabs and centralized application data.
+Cipher2600 is an independent Atari 2600 / Video Computer System (VCS) emulator for Linux, with a C++17 hardware core and an SDL2 desktop interface. It emphasizes reproducible testing of the 6507 CPU, RIOT and TIA, cartridge hardware and regional timing, alongside a consistent desktop experience across the Cipher emulator family.
 
-> [!IMPORTANT]
-> **v0.3.0 is an experimental source release, not hardware-accuracy certified.** The CP020 core survey reached startup equivalents on all 839 eligible images (828 automatic, 11 configured; 2 bad dumps excluded). This is not a full-playability guarantee. See [compatibility](COMPATIBILITY.md) for the complete name/hash/status table. Real controller, audio-device and optical calibration remain outstanding.
+| Startup compatibility (eligible ROMs) | Desktop regression tests | Core-only tests |
+| :---: | :---: | :---: |
+| **100.00%** (839 / 839) | **38 / 38** | **35 / 35** |
 
-## At a glance
+Version 0.3.0 is an experimental alpha. Startup compatibility is based on the historical CP020 survey, with two known bad dumps excluded. It is not a full-game playability or hardware-accuracy certification.
 
-| Historical startup compatibility | Automated verification | Platform |
-|---|---|---|
-| **839 / 839 eligible (100%)** | **38 desktop / 35 core tests** | Ubuntu / Linux · C++17 |
+## What's new in 0.3.0
 
-Startup compatibility is a historical CP020 measurement, not a claim of complete gameplay or hardware accuracy. Two known bad dumps are excluded.
+- CipherNES-inspired desktop refresh with System, Light and Dark appearance, antialiased text, six compact menus and recent ROMs.
+- Seven preferences categories, per-port controller tabs, persistent window dimensions and restart confirmation for mapper and television changes.
+- Centralized application data, non-destructive one-time XDG migration and optional external AVI exports.
+- Existing Atari hardware core, C ABI v1, save states, rewind, TAS, cheats, recordings and peripheral support retained.
+- Release preparation verified 38 desktop and 35 core-only tests; the earlier comparison of all 841 cartridge regression outcomes remained unchanged.
 
-## Desktop preview
+[Release notes](RELEASE_NOTES.md) · [Checkpoint report](docs/CHECKPOINT_REPORT.md) · [Verification evidence](docs/verification/README.md)
 
-| Light appearance | Dark appearance |
-|---|---|
-| ![Light idle](assets/screenshots/1_game.png) | ![Dark idle](assets/screenshots/2_game.png) |
-| ![Preferences](assets/screenshots/1_preferences.png) | ![Controller](assets/screenshots/2_controller.png) |
+## Desktop experience
 
-**v0.3 verification:** 38/38 automated tests passed. All 841 cartridge before/after regression outcomes are identical; the core source is unchanged. See [checkpoint report](docs/CHECKPOINT_REPORT.md) and [verification evidence](docs/verification/README.md).
+Six compact menus, Light/Dark/System appearance, unified preferences, flexible two-port controller configuration, save states, rewind, screenshots and AVI capture.
 
-## Features
+<p align="center"><img src="assets/screenshots/1_game.png" width="700" alt="Cipher2600 desktop interface in light appearance" /></p>
 
-- **Core architecture:** 6507 CPU, RIOT 6532 RAM/timers/I/O, TIA graphics/audio, regional clocks and cartridge bank switching, including DPC, FA2 and Supercharger support.
-- **Native desktop:** SDL2 custom rendering, CipherNES System/Light/Dark themes, compact menus and antialiased system fonts, GTK3 runtime file chooser, drag-and-drop, 4:3 windowed/fullscreen and stretched fullscreen.
-- **Input:** two configurable controller ports, keyboard/gamepad selection, raw USB fallback, remapping and hotplug; joystick, paddles, driving, keypad, Booster Grip and experimental mouse light gun.
-- **System tools:** five replay-based save slots, pause, reset, 25/50/100% speed and temporary 150% fast-forward; bounded rewind and input-movie recording/replay.
-- **Capture and audio:** raw PNG screenshots, uncompressed AVI video with mono PCM, optional external AVI export folder, recording timer/toast, mute and individual TIA/Kid Vid voice controls.
-- **Atari hardware:** NTSC/PAL/SECAM, automatic or explicit cartridge mapping and start bank, phosphor persistence, color and difficulty switches; optional original Supercharger firmware and experimental external Kid Vid captures.
-- **Cheats:** explicitly enabled RIOT RAM byte codes, saved per ROM. SMS-only Game Genie formats are not applicable.
-- **ROM loading:** `.a26`, `.bin`, `.rom`, `.2600`, ZIP and 7z with exactly one supported cartridge payload.
-- **Core integration:** reusable `libCipher2600_Core` shared/static library with C ABI v1; C++17, CMake and Code::Blocks.
+[Controller configuration](assets/screenshots/1_controller.png) · [Preferences](assets/screenshots/1_preferences.png) · [Dark appearance](assets/screenshots/2_game.png)
 
-## Quick start
+## Compatibility
 
-### Requirements
+| Status | ROMs | Share of all ROMs |
+|---|---:|---:|
+| PASS | 828 | 98.45% |
+| PASS_WITH_CONFIGURATION | 11 | 1.31% |
+| FAIL | 0 | 0.00% |
+| INCONCLUSIVE | 0 | 0.00% |
+| EXCLUDED_BAD_DUMP | 2 | 0.24% |
+| **Total** | **841** | **100.00%** |
 
-Ubuntu 24.04 (Noble) or a compatible Linux distribution, GCC/Clang with C++17 and CMake 3.16+. SDL2 and GTK3 runtime libraries (Cairo runtime recommended for antialiased text), libarchive and zlib development packages are required for the desktop; wxWidgets is no longer used. Python 3 enables the integration tests.
+| Startup metric | Result |
+|---|---:|
+| Eligible images, including configured passes | 839 / 839 (100.00%) |
+| Automatic/default-mode startup (eligible images) | 828 / 839 (98.69%) |
+| Entire collection, including excluded bad dumps | 839 / 841 (99.76%) |
+
+The CP020 survey, dated December 2, 2026, covers individual ROM images, regional variants, revisions and prototypes. A PASS indicates a recognizable title, menu, initial game screen or intended diagnostic-equivalent output, not complete gameplay. Configured passes require an appropriate accessory, native game mode or explicit cartridge bank. The two excluded bad dumps remain in the full register; the separate Kid Vid audio-tape archive is not counted as a cartridge.
+
+All cartridge payloads are identified by SHA-256 of their original uncompressed bytes. The v0.3 frontend update did not reclassify any result or repeat the full visual startup survey.
+
+[Complete compatibility register and methodology](COMPATIBILITY.md) · [ROM regression evidence](docs/verification/README.md)
+
+## Hardware accuracy
+
+| Verification | Result |
+|---|---:|
+| Linux Release desktop CTest | 38 / 38 |
+| Debug core-only CTest | 35 / 35 |
+| v0.2 → v0.3 cartridge regression comparison | 841 / 841 unchanged |
+| Installed SDL/X11 smoke | PASS |
+
+The automated suites exercise CPU arithmetic and bus behavior, RIOT timers and I/O, TIA graphics and audio, cartridge banking, regional clocks, controller wiring and accessory behavior. Desktop integration covers ROM loading, input, replay-based state restoration, capture, fullscreen and preferences. The CP003 Release core binary matches CP002 byte-for-byte.
+
+The cartridge comparison used 120-step regression outputs, including execution metrics, framebuffer and PCM hashes. It is evidence of unchanged behavior, not proof of hardware equivalence. These test totals overlap and are not a universal accuracy percentage.
+
+[Verification logs and methodology](docs/verification/README.md) · [Core API and diagnostics](docs/CORE_API.md)
+
+## Getting started
+
+Download the Linux x86-64 archive and its separate checksum from the [v0.3.0 prerelease](https://github.com/HodgkinsStudios/Cipher2600/releases/tag/v0.3.0). The compiled package targets Ubuntu 24.04; other distributions are not verified.
+
+Install the runtime dependencies:
 
 ```bash
 sudo apt update
-sudo apt install build-essential cmake libsdl2-2.0-0 libgtk-3-0t64 libcairo2 libarchive-dev zlib1g-dev python3
+sudo apt install libsdl2-2.0-0 libgtk-3-0t64 libcairo2 libarchive13t64 zlib1g
 ```
 
-On older distributions, use `libgtk-3-0` if `libgtk-3-0t64` is unavailable.
-
-### Build and run the desktop emulator
-
-From the repository root:
+Verify the archive, extract it and run the emulator:
 
 ```bash
+sha256sum -c Cipher2600-0.3.0-linux-x86_64.sha256
+tar -xzf Cipher2600-0.3.0-linux-x86_64.tar.gz
+cd Cipher2600-0.3.0-linux-x86_64
+./bin/Cipher2600
+```
+
+Keep the bundled `bin/` and `lib/` directories together. Select **File → Open ROM…** or drag a legally obtained cartridge image into the window. No ROMs or firmware are bundled.
+
+### Build from source
+
+On Ubuntu 24.04, install the build dependencies (CMake 3.16+, GCC/Clang with C++17):
+
+```bash
+sudo apt install build-essential cmake libsdl2-2.0-0 libgtk-3-0t64 libcairo2 libarchive-dev zlib1g-dev python3
 ./scripts/build_emulator.sh
 ./build/emulator/Cipher2600
 ```
 
-For a developer build with tests:
+For a developer build and automated tests, run:
 
 ```bash
 ./scripts/build_ubuntu.sh
@@ -81,90 +125,86 @@ ctest --test-dir build/frontend --output-on-failure
 ./build/frontend/Cipher2600
 ```
 
-To build just the core, without desktop dependencies:
+For a standalone core build without desktop dependencies:
 
 ```bash
 ./scripts/build_ubuntu.sh --core-only
 ctest --test-dir build/core --output-on-failure
 ```
 
-Code::Blocks users can open `codeblocks/Cipher2600.workspace`. See [Manual](docs/MANUAL.md) for detailed configuration, build and usage information.
+Older distributions may use `libgtk-3-0` and `libarchive13` instead of the corresponding t64 runtime packages. Code::Blocks users can open `codeblocks/Cipher2600.workspace`. See the [manual](docs/MANUAL.md) for detailed instructions.
 
-## Using Cipher2600
+## Features
 
-Select **File → Open ROM…** or drop a legally obtained ROM into the window. Use the following menu groups:
-
-| Menu | Options |
+| Emulation | Desktop and peripherals |
 |---|---|
-| File | Open ROM, recent ROMs, reset, quit |
-| Emulation | Pause, save/load, five slots, speed and console switches |
-| View | Windowed/fullscreen, aspect ratio, status bar, screenshot |
-| Settings | Preferences, controller configuration, ports and TIA/Kid Vid audio |
-| Tools | AVI recording, TAS, cheats, Supercharger, Kid Vid and data folder |
-| Help | Current keyboard shortcuts, About |
+| 6507 CPU, RIOT 6532 RAM/timers/I/O and TIA graphics/audio | Keyboard/gamepad remapping, hotplug and raw USB fallback |
+| NTSC, PAL and SECAM; phosphor persistence | Windowed, aspect-preserving fullscreen and stretched fullscreen |
+| Cartridge bank switching, including DPC and FA2 | Two ports; joystick, paddles, driving, keypad and Booster Grip |
+| Supercharger decoded loads and optional owner-supplied firmware | Experimental mouse light gun and external Kid Vid captures |
+| Automatic or explicit mapper and start bank; console color/difficulty switches | Five replay-based save slots, bounded rewind and TAS input movies |
+| Raw .a26, .bin, .rom, .2600; single-cartridge ZIP and 7z archives | PNG screenshots, raw AVI with mono PCM and per-voice audio controls |
+| Standalone shared/static core library with C ABI v1 | Pause, speed controls and opt-in per-ROM RIOT RAM cheats |
 
-### Controls
+## Controls
 
-| Action | Player 1 | Player 2 |
-|---|---|---|
-| Joystick | Arrow keys | W / A / S / D |
-| Fire | Z | G |
-| Booster Grip pins 5 / 9 | X / C | H / J |
+| Action | Default |
+| :--- | :--- |
+| Joystick (Player 1 / Player 2) | Arrow keys / W A S D |
+| Fire (Player 1 / Player 2) | Z / G |
+| Booster Grip pins 5 and 9 (Player 1 / Player 2) | X C / H J |
+| Open ROM | Ctrl+O |
+| Console Select / Reset | F1 / F2 |
+| Pause / menu navigation | F3 / F4 |
+| Display mode cycle / fullscreen toggle | Esc / F11 |
+| Save / load / next slot | F5 / F8 / F6 |
+| Screenshot | F9 |
+| Start / stop AVI | F10 / F12 |
+| Rewind / fast-forward | Hold R / T |
+| Configure keyboard or controller | Settings → Controller Configuration |
 
-**F4:** menus · **F1:** Select · **F2:** console Reset · **F3:** pause · **Esc:** cycle display modes · **F11:** toggle fullscreen · **Ctrl+O:** load ROM. **F5/F8:** save/load · **F6:** next slot · **F9:** screenshot · **F10/F12:** start/stop AVI · **R/T (hold):** rewind/fast-forward.
+Controller configuration pauses emulation. Save applies changes, Reset Defaults restores mappings and Return discards unsaved changes.
 
-Open **Settings → Controller Configuration** to change bindings. The controller configuration pauses emulation; Save applies changes, Reset Defaults restores mappings, Return discards unsaved changes. See [Manual](docs/MANUAL.md) for peripheral settings and limitations.
+Default generated runtime data is stored under `~/.local/share/HodgkinsStudios/Cipher2600/`, including configuration, FA2 flash, save states, screenshots, recordings, TAS movies and cheats. Optional external AVI exports are copies of local originals; imported ROMs and media are not moved. See the [user guide](docs/MANUAL.md) for peripheral configuration and the complete menu reference.
 
-### Application data
+## Known limitations
 
-All normal generated data is stored beneath `~/.local/share/HodgkinsStudios/Cipher2600/`, including configuration, FA2 flash, save states, screenshots, videos, TAS and cheats. An old absolute `XDG_DATA_HOME` data folder is copied once without overwriting existing files. Optional external AVI exports are copies of local originals. Files selected for ROM/media playback are not moved.
-
-## Project status
-
-| Subsystem | v0.3 status |
-|---|---|
-| 6507 / RIOT / TIA | Existing portable emulation preserved; targeted timing/edge tests |
-| Cartridge and accessory hardware | Existing mapper/peripheral support; calibration and original cassette playback limitations |
-| Startup survey | CP020: 839/839 eligible, 2 excluded; startup only |
-| SDL2 desktop | Native Linux Release build; 38/38 tests passed; physical device testing outstanding |
-| Save states / TAS | Checked input-journal replay; same ROM required; session length and media restrictions |
-| Linux core | Shared/static builds; Debug core-only 35/35; C ABI v1, relink C++ consumers (SONAME 3) |
-| macOS / Windows | Not verified; desktop currently Linux-only |
-
-## Project layout
-
-```text
-Cipher2600/
-├── assets/                Brand badge and application icon PNGs
-├── core/                  Emulation source and public C/C++ API
-├── frontend/              New SDL2 desktop interface
-├── ci/                    Active ROM-free regression and integration tests
-├── codeblocks/            Code::Blocks workspace and projects
-├── scripts/               Emulator-only and developer build helpers
-├── tools/                 Optional hardware diagnostics
-├── docs/                  Manual, core API and legal notices
-├── COMPATIBILITY.md       Complete CP020 ROM startup survey
-├── RELEASE_NOTES.md       v0.3.0 release details
-└── CMakeLists.txt         Root build definition
-```
+- Physical audio output, controllers, optical calibration and authentic cassette playback remain unverified. Berenstain Bears reaches a startup equivalent, but authentic Kid Vid tape-control data is still missing.
+- Racer requires an explicit bank-zero override. The historical Supercharger startup results used decoded fast-start loads, not original firmware mode.
+- Save states and TAS reconstruct bounded input journals from power-on; long sessions take longer to restore. Enabled cheats and certain external firmware or tape/media operations cannot be replayed. Rewind is bounded, silent and unavailable during AVI recording.
+- Speed changes resample audio without pitch correction. AVI is uncompressed and subject to writer size and I/O limits.
+- The desktop is Linux-only at present; Windows and macOS are not verified. C++ core consumers should rebuild and relink against SONAME 3; C ABI v1 remains available.
+- Commercial compatibility is startup-based, not full-game playability or complete hardware accuracy. No commercial ROMs, firmware or tape captures are included.
 
 ## Documentation
 
-| Document | Purpose |
+| Getting started | Technical reference |
 |---|---|
-| [Manual](docs/MANUAL.md) | Build, configuration, controls and limitations |
-| [Core API](docs/CORE_API.md) | Standalone core, C ABI and diagnostics |
-| [Compatibility](COMPATIBILITY.md) | Full ROM names, hashes and startup statuses |
-| [Release notes](RELEASE_NOTES.md) | v0.3.0 changes and verification |
-| [Release preparation](docs/RELEASE_PREPARATION.md) | Release procedure, validation and scope |
-| [Legal information](docs/LEGAL.md) | Copyright, trademarks and dependencies |
+| [User guide and build instructions](docs/MANUAL.md) | [Core API and diagnostics](docs/CORE_API.md) |
+| [Release notes](RELEASE_NOTES.md) | [Compatibility register](COMPATIBILITY.md) |
+| [Release preparation](docs/RELEASE_PREPARATION.md) | [Verification evidence](docs/verification/README.md) |
+| [Legal information](docs/LEGAL.md) | [Checkpoint report](docs/CHECKPOINT_REPORT.md) |
 
-## Release packaging
+The source tree contains `core/` for the reusable emulation library, `frontend/` for the SDL2 desktop, `ci/` for automated tests, `tools/` for optional diagnostics, `scripts/` for build helpers and `codeblocks/` for IDE projects.
 
-The local GitHub Actions definition in `.github/workflows/verify-and-package.yml` is manually triggered and verifies the Linux Release desktop and Debug core-only builds before producing a source ZIP with SHA-256. It does not tag, publish or modify releases. See [Release preparation](docs/RELEASE_PREPARATION.md).
+## Reporting issues
 
-## Copyright and project independence
+Please include the Cipher2600 version, Linux distribution, television region, cartridge mapper or override, controller configuration, ROM SHA-256, expected and observed behavior, and steps to reproduce. Search [existing issues](https://github.com/HodgkinsStudios/Cipher2600/issues) first. Do not attach copyrighted ROMs, firmware or tape recordings.
 
-**© 2026 Jacob Hodgkins · HodgkinsStudios.** Original Cipher2600 code is source-available, not licensed for general reuse or redistribution. The reused CipherSMS/CipherNES frontend components retain their [MIT notice](docs/FRONTEND_MIT_LICENSE.txt). See [COPYRIGHT.md](COPYRIGHT.md) and [Legal information](docs/LEGAL.md). No commercial ROMs, firmware or game assets are distributed.
+## Acknowledgements
 
-Cipher2600 is an **independent, unofficial** project and is not affiliated with or endorsed by Atari. Console illustrations and Atari references identify the system being emulated, not sponsorship.
+Cipher2600 benefits from the Atari emulation and preservation community and the shared desktop components developed for the Cipher emulator family.
+
+| Project | Contribution |
+| :--- | :--- |
+| [Stella](https://stella-emu.github.io/) | Independent Atari 2600 emulator consulted as a private reference during earlier development; no Stella code is distributed in this source tree. |
+| [CipherNES](https://github.com/HodgkinsStudios/CipherNES) and [CipherSMS](https://github.com/HodgkinsStudios/CipherSMS) | Shared desktop UI primitives and native chooser components, with their original MIT notices retained. |
+| SDL2, libarchive, GTK3, Cairo and zlib | Rendering, input, audio, archive loading, native file selection, text rendering and compression dependencies. |
+
+See the [legal notices](docs/LEGAL.md) and [frontend MIT notice](docs/FRONTEND_MIT_LICENSE.txt) for attribution and dependency information.
+
+## License
+
+Copyright © 2026 Jacob Hodgkins (HodgkinsStudios). Original Cipher2600 code is source-available, with all rights reserved; no general open-source licence is granted. See [COPYRIGHT.md](COPYRIGHT.md). Reused CipherSMS/CipherNES components retain their [MIT notice](docs/FRONTEND_MIT_LICENSE.txt). Third-party dependencies remain subject to their own licences.
+
+Atari and Atari 2600 are trademarks of their respective owners. Cipher2600 is an independent, unofficial project and is not affiliated with, sponsored by or endorsed by Atari.
