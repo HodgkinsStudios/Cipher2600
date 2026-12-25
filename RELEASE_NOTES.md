@@ -1,4 +1,6 @@
-# Cipher2600 v0.3.0 — CipherNES desktop refresh
+# Cipher2600 — v0.3.0 release notes
+
+[Documentation index](docs/README.md) · [Project README](README.md)
 
 - System/Light/Dark appearance, Cairo antialiased text with bounded cache and software fallback.
 - Six menus, recent ROMs, contextual menu availability, F4 keyboard menu navigation, optional status bar and shortcut reference.
@@ -10,7 +12,7 @@
 
 - Fresh Linux Release desktop build and 38/38 tests; fresh Debug core-only build, 35/35. Release input assertions now remain enabled. Installed SDL/X11 smoke passed, including state/TAS replay, recording and fullscreen.
 - CP002 comparison: all 841 cartridge outcomes identical; historical startup survey: 839/839 eligible, 2 excluded. The freshly built core binary matches CP002 byte-for-byte. This is startup/regression evidence, not complete gameplay certification.
-- Experimental Linux source-only release. Physical peripherals, audio output, optical calibration and authentic cassette playback remain unverified.
+- Experimental Linux alpha. See the current [GitHub release](https://github.com/HodgkinsStudios/Cipher2600/releases/tag/v0.3.0) for available downloads. Physical peripherals, audio output, optical calibration and authentic cassette playback remain unverified.
 
 See [verification evidence](docs/verification/README.md), [manual](docs/MANUAL.md) and [release preparation](docs/RELEASE_PREPARATION.md). Earlier release notes are preserved below.
 
