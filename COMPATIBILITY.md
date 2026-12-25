@@ -1,4 +1,6 @@
-# Cipher2600 — ROM startup compatibility
+# Cipher2600 — Game compatibility
+
+[Documentation index](docs/README.md) · [Project README](README.md)
 
 **HodgkinsStudios · Atari 2600 · Cipher2600 v0.1.0**  
 **Tested:** 2026-12-02 21:08 EST · **Source snapshot:** CP020 (cleaned from verified CP019; emulator core/frontend unchanged).
@@ -17,7 +19,7 @@ The core files match the CP002 manifest, and the freshly built Release shared li
 
 ## Scope and results
 
-This is a fresh **title-screen / initial-screen / intended diagnostic-equivalent** compatibility survey of the supplied Atari 2600 collection. It is deliberately not a full-game, controller, audio-fidelity, timing or pixel-accuracy certification. The previous strict individual gameplay certification process has been suspended; no historic PASS values were copied into this table.
+The December 2, 2026 historical survey records **title-screen / initial-screen / intended diagnostic-equivalent** compatibility for the supplied Atari 2600 collection. The 841-image collection is not exhaustive; additional releases, revisions and homebrew may remain untested. It is deliberately not a full-game, controller, audio-fidelity, timing or pixel-accuracy certification. The previous strict individual gameplay certification process has been suspended; no historic PASS values were copied into this table.
 
 | Status | Count | Meaning |
 |---|---:|---|
