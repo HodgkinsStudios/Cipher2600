@@ -1,4 +1,6 @@
-# Cipher2600 core — C ABI v1
+# Cipher2600 — Core API — C ABI v1
+
+[Documentation index](README.md) · [Project README](../README.md)
 
 **Project version:** 0.3.0 · **Core ABI:** 1 · **Public header:** `core/include/Cipher2600/CAPI.h`
 
