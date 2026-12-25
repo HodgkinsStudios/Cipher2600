@@ -43,8 +43,6 @@ Version 0.3.0 is an experimental alpha. Startup compatibility is based on the hi
 
 Six compact menus, Light/Dark/System appearance, unified preferences, flexible two-port controller configuration, save states, rewind, screenshots and AVI capture.
 
-<p align="center"><img src="assets/screenshots/1_game.png" width="700" alt="Cipher2600 desktop interface in light appearance" /></p>
-
 [Controller configuration](assets/screenshots/1_controller.png) · [Preferences](assets/screenshots/1_preferences.png) · [Dark appearance](assets/screenshots/2_game.png)
 
 ## Compatibility
