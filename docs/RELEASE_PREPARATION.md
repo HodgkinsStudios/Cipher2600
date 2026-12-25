@@ -1,4 +1,6 @@
-# Cipher2600 v0.3.0 — release preparation
+# Cipher2600 — v0.3.0 release preparation
+
+[Documentation index](README.md) · [Project README](../README.md)
 
 **Release type:** experimental alpha, Linux source-only. Proposed Git tag `v0.3.0`. The owner authorized publication on December 13, 2026. The release workflow verifies both configurations before publishing an experimental prerelease.
 
