@@ -29,6 +29,8 @@ Cipher2600 is an independent Atari 2600 / Video Computer System (VCS) emulator f
 
 Version 0.3.0 is an experimental alpha. Startup compatibility is based on the historical CP020 survey, with two known bad dumps excluded. It is not a full-game playability or hardware-accuracy certification.
 
+**Platform support:** Linux (available), Windows and macOS (coming soon).
+
 ## What's new in 0.3.0
 
 - CipherNES-inspired desktop refresh with System, Light and Dark appearance, antialiased text, six compact menus and recent ROMs.
@@ -171,7 +173,7 @@ Default generated runtime data is stored under `~/.local/share/HodgkinsStudios/C
 - Racer requires an explicit bank-zero override. The historical Supercharger startup results used decoded fast-start loads, not original firmware mode.
 - Save states and TAS reconstruct bounded input journals from power-on; long sessions take longer to restore. Enabled cheats and certain external firmware or tape/media operations cannot be replayed. Rewind is bounded, silent and unavailable during AVI recording.
 - Speed changes resample audio without pitch correction. AVI is uncompressed and subject to writer size and I/O limits.
-- The desktop is Linux-only at present; Windows and macOS are not verified. C++ core consumers should rebuild and relink against SONAME 3; C ABI v1 remains available.
+- The desktop currently supports Linux; Windows and macOS ports are not yet verified. C++ core consumers should rebuild and relink against SONAME 3; C ABI v1 remains available.
 - Commercial compatibility is startup-based, not full-game playability or complete hardware accuracy. No commercial ROMs, firmware or tape captures are included.
 
 ## Documentation
