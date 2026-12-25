@@ -1,8 +1,10 @@
-# Cipher2600 v0.3 — desktop and build manual
+# Cipher2600 — User and build manual
 
-The Linux desktop adapts CipherNES's theme palette, optional Cairo antialiased system font, compact six-menu bar, sidebar preferences and per-port controller tabs, while preserving the native GTK3 chooser and independent Atari core.
+[Documentation index](README.md) · [Project README](../README.md)
 
-## Build
+The Linux SDL2 desktop supports System, Light and Dark themes, optional Cairo text rendering, unified preferences, per-port controller configuration and native GTK3 file selection. The Atari core remains independently buildable.
+
+## Build from source
 
 ```sh
 sudo apt install build-essential cmake libsdl2-2.0-0 libgtk-3-0t64 libcairo2 libarchive-dev zlib1g-dev python3
