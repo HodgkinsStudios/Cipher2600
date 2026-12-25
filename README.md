@@ -2,7 +2,7 @@
   <img src="assets/branding/Cipher2600_Badge.png" width="240" alt="Cipher2600 logo" />
 </p>
 <h1 align="center">Cipher2600</h1>
-<p align="center"><strong>Atari 2600 and VCS emulation for Linux</strong><br />Independent C++17 core · SDL2 desktop frontend · Reproducible hardware testing</p>
+<p align="center"><strong>Atari 2600 and VCS emulation for Linux</strong><br />C++17 / SDL2</p>
 <p align="center">
   <a href="https://github.com/HodgkinsStudios/Cipher2600/releases/tag/v0.3.0"><img alt="Version v0.3.0 experimental alpha" src="https://img.shields.io/badge/version-v0.3.0%20alpha-2563eb?style=flat-square" /></a>
   <img alt="Linux x86-64" src="https://img.shields.io/badge/platform-Linux%20x86--64-475569?style=flat-square" />
@@ -14,38 +14,38 @@
   <a href="https://github.com/HodgkinsStudios/Cipher2600/releases/tag/v0.3.0"><strong>Download</strong></a> ·
   <a href="docs/MANUAL.md">User guide</a> ·
   <a href="#build-from-source">Build from source</a> ·
-  <a href="#documentation">Documentation</a> ·
+  <a href="docs/README.md">Documentation</a> ·
   <a href="RELEASE_NOTES.md">Release notes</a> ·
   <a href="#compatibility">Compatibility</a>
 </p>
 
 ## Overview
 
-Cipher2600 is an independent Atari 2600 / Video Computer System (VCS) emulator for Linux, with a C++17 hardware core and an SDL2 desktop interface. It emphasizes reproducible testing of the 6507 CPU, RIOT and TIA, cartridge hardware and regional timing, alongside a consistent desktop experience across the Cipher emulator family.
+Cipher2600 is an Atari 2600 and Video Computer System (VCS) emulator for Linux written in C++17 with an SDL2 desktop frontend. Its standalone core models the 6507 CPU, RIOT, TIA, cartridge hardware and regional timing.
 
-| Startup compatibility (eligible ROMs) | Desktop regression tests | Core-only tests |
+| Eligible startup compatibility | Desktop regression tests | Core-only tests |
 | :---: | :---: | :---: |
-| **100.00%** (839 / 839) | **38 / 38** | **35 / 35** |
+| **839 / 839 (100%)** | **38 / 38** | **35 / 35** |
 
-Version 0.3.0 is an experimental alpha. Startup compatibility is based on the historical CP020 survey, with two known bad dumps excluded. It is not a full-game playability or hardware-accuracy certification.
+Startup results are historical and include 11 configured passes; two documented bad dumps are excluded from the eligible denominator.
+
+**Source version:** v0.3.0 (experimental alpha).
 
 **Platform support:** Linux (available), Windows and macOS (coming soon).
 
-## What's new in 0.3.0
+## Release highlights — v0.3.0
 
-- CipherNES-inspired desktop refresh with System, Light and Dark appearance, antialiased text, six compact menus and recent ROMs.
-- Seven preferences categories, per-port controller tabs, persistent window dimensions and restart confirmation for mapper and television changes.
-- Centralized application data, non-destructive one-time XDG migration and optional external AVI exports.
-- Existing Atari hardware core, C ABI v1, save states, rewind, TAS, cheats, recordings and peripheral support retained.
-- Release preparation verified 38 desktop and 35 core-only tests; the earlier comparison of all 841 cartridge regression outcomes remained unchanged.
+- Updated desktop interface with System, Light and Dark themes, antialiased text and recent ROMs.
+- Unified preferences, per-port controller configuration and persistent window dimensions.
+- Centralized user data storage with non-destructive migration and optional external AVI exports.
+- Retained the hardware core, C ABI v1, save states, rewind, TAS, cheats and peripheral support.
+- Recorded 38 passing desktop tests and 35 passing core-only tests; prior cartridge regression outcomes remain unchanged.
 
-[Release notes](RELEASE_NOTES.md) · [Checkpoint report](docs/CHECKPOINT_REPORT.md) · [Verification evidence](docs/verification/README.md)
+[Release notes](RELEASE_NOTES.md) · [Verification evidence](docs/verification/README.md)
 
 ## Desktop experience
 
-Six compact menus, Light/Dark/System appearance, unified preferences, flexible two-port controller configuration, save states, rewind, screenshots and AVI capture.
-
-[Controller configuration](assets/screenshots/1_controller.png) · [Preferences](assets/screenshots/1_preferences.png) · [Dark appearance](assets/screenshots/2_game.png)
+The SDL2 frontend supports configurable controllers, fullscreen modes, unified preferences, save states, rewind, screenshots, AVI recording and TAS movies. See the [user guide](docs/MANUAL.md) for configuration and controls.
 
 ## Compatibility
 
@@ -64,9 +64,9 @@ Six compact menus, Light/Dark/System appearance, unified preferences, flexible t
 | Automatic/default-mode startup (eligible images) | 828 / 839 (98.69%) |
 | Entire collection, including excluded bad dumps | 839 / 841 (99.76%) |
 
-The CP020 survey, dated December 2, 2026, covers individual ROM images, regional variants, revisions and prototypes. A PASS indicates a recognizable title, menu, initial game screen or intended diagnostic-equivalent output, not complete gameplay. Configured passes require an appropriate accessory, native game mode or explicit cartridge bank. The two excluded bad dumps remain in the full register; the separate Kid Vid audio-tape archive is not counted as a cartridge.
+The historical startup survey, dated December 2, 2026, covers 841 individual ROM images, including regional variants, revisions and prototypes. The collection is not exhaustive; additional releases, revisions and homebrew may remain untested. All compatibility percentages refer to this collection only. A PASS indicates a recognizable title, menu, initial game screen or intended diagnostic-equivalent output, not complete gameplay. Configured passes require an appropriate accessory, native game mode or explicit cartridge bank. The two excluded bad dumps remain in the full register; the separate Kid Vid audio-tape archive is not counted as a cartridge.
 
-All cartridge payloads are identified by SHA-256 of their original uncompressed bytes. The v0.3 frontend update did not reclassify any result or repeat the full visual startup survey.
+All cartridge payloads are identified by SHA-256 of their original uncompressed bytes. The v0.3 frontend update retained the historical startup verdicts. Subsequent regression comparisons establish unchanged behavior, not new visual startup classifications.
 
 [Complete compatibility register and methodology](COMPATIBILITY.md) · [ROM regression evidence](docs/verification/README.md)
 
@@ -79,9 +79,11 @@ All cartridge payloads are identified by SHA-256 of their original uncompressed 
 | v0.2 → v0.3 cartridge regression comparison | 841 / 841 unchanged |
 | Installed SDL/X11 smoke | PASS |
 
-The automated suites exercise CPU arithmetic and bus behavior, RIOT timers and I/O, TIA graphics and audio, cartridge banking, regional clocks, controller wiring and accessory behavior. Desktop integration covers ROM loading, input, replay-based state restoration, capture, fullscreen and preferences. The CP003 Release core binary matches CP002 byte-for-byte.
+The automated suites exercise CPU arithmetic and bus behavior, RIOT timers and I/O, TIA graphics and audio, cartridge banking, regional clocks, controller wiring and accessory behavior. Desktop integration covers ROM loading, input, replay-based state restoration, capture, fullscreen and preferences. The release verification confirmed that the shared core binary remained byte-identical to the previously verified build.
 
 The cartridge comparison used 120-step regression outputs, including execution metrics, framebuffer and PCM hashes. It is evidence of unchanged behavior, not proof of hardware equivalence. These test totals overlap and are not a universal accuracy percentage.
+
+The [accuracy documentation](docs/ACCURACY.md) explains the recorded test suites, diagnostic scope, reproduction procedures and supporting evidence. A comprehensive scored external diagnostic ROM register has not been established.
 
 [Verification logs and methodology](docs/verification/README.md) · [Core API and diagnostics](docs/CORE_API.md)
 
@@ -165,7 +167,7 @@ Older distributions may use `libgtk-3-0` and `libarchive13` instead of the corre
 
 Controller configuration pauses emulation. Save applies changes, Reset Defaults restores mappings and Return discards unsaved changes.
 
-Default generated runtime data is stored under `~/.local/share/HodgkinsStudios/Cipher2600/`, including configuration, FA2 flash, save states, screenshots, recordings, TAS movies and cheats. Optional external AVI exports are copies of local originals; imported ROMs and media are not moved. See the [user guide](docs/MANUAL.md) for peripheral configuration and the complete menu reference.
+See the [user guide](docs/MANUAL.md) for configuration, save file locations, recording and the complete menu reference.
 
 ## Known limitations
 
@@ -183,9 +185,11 @@ Default generated runtime data is stored under `~/.local/share/HodgkinsStudios/C
 | [User guide and build instructions](docs/MANUAL.md) | [Core API and diagnostics](docs/CORE_API.md) |
 | [Release notes](RELEASE_NOTES.md) | [Compatibility register](COMPATIBILITY.md) |
 | [Release preparation](docs/RELEASE_PREPARATION.md) | [Verification evidence](docs/verification/README.md) |
-| [Legal information](docs/LEGAL.md) | [Checkpoint report](docs/CHECKPOINT_REPORT.md) |
+| [Legal information](docs/LEGAL.md) | [Hardware accuracy](docs/ACCURACY.md) |
 
 The source tree contains `core/` for the reusable emulation library, `frontend/` for the SDL2 desktop, `ci/` for automated tests, `tools/` for optional diagnostics, `scripts/` for build helpers and `codeblocks/` for IDE projects.
+
+See the [documentation index](docs/README.md) for additional technical references and historical records.
 
 ## Reporting issues
 
